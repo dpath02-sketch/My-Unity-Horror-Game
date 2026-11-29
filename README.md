@@ -18,12 +18,13 @@ Development Progress:
     <li>Room generation</li>
     <li>Enemy sphere!</li>
 	<li>Menu</li>
+	<li>Item framework</li>
 </ul>
 <img width="480" alt="main image" src="https://github.com/user-attachments/assets/13e6880b-6db9-4f0e-a54a-f7dc335aaccd" /><br>
 Bugs:
 <ul>
 	<li><s>Sprinting into the corner of a room causes you to clip out of the map</s><br>Switched from pure translate to physics</li>
-	<li>Picking up items in the center room is slightly un-repsonsive<li>
+	<li>Picking up items in the center room is slightly un-repsonsive</li>
 	<li>Scratch that the raycasts and phyiscs are just buggy and inconsistant</li>
 </ul>
 Credits:
