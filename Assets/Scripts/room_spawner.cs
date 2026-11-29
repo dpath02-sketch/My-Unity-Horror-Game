@@ -27,7 +27,7 @@ public class room_spawner : MonoBehaviour
     [ContextMenu("Spawn room")]
     public void spawn_room()
     {
-        //TODO room frequencies without just having the same entry multiple times + might have to start thinking about where the game goes from here
+        //TODO Might have to start thinking about where the game goes from here
         GameObject room = null;
         if (room_number <= 2)
         {

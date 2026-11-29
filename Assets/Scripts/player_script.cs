@@ -122,25 +122,15 @@ public class player_script : MonoBehaviour, IConfigs
     {
         if (item != null)
         {
-            RaycastHit hit = new RaycastHit();
-            Physics.Raycast(transform.position + transform.right * 0.5F, transform.position + transform.right * 2, out hit, 2 - 0.5F);
-            if (hit.collider != null)
+            //TODO better drop mechanic; look at other games
+            item.transform.position = transform.position + transform.right * 1;
+            item.transform.localScale = new Vector3(1, 1, 1);
+            item.GetComponent<Collider>().enabled = true;
+            if (item.GetComponent<Rigidbody>() != null)
             {
-                if (hit.distance > 0.5) //TODO ok maybe this is gonna take a bit
-                {
-                    item.transform.position = hit.point + hit.normal * 0.5F;
-                    item.transform.localScale = new Vector3(1, 1, 1);
-                    item.GetComponent<Collider>().enabled = true;
-                    item = null;
-                }
+                item.GetComponent<Rigidbody>().velocity = new Vector3(0, 0, 0);
             }
-            else
-            {
-                item.transform.position = transform.position + transform.right * 2;
-                item.transform.localScale = new Vector3(1, 1, 1);
-                item.GetComponent<Collider>().enabled = true;
-                item = null;
-            }
+            item = null;
         }
     }
 

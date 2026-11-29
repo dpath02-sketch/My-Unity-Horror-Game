@@ -115,7 +115,7 @@ public class MainMenuScript : MonoBehaviour, IConfigs
         fovText.text = fovSlider.value.ToString() + " degrees";
     }
 
-    //gotta get em configs
+    // Gotta get em configs
     public void LoadConfigs(Configs configs)
     {
         sensitivitySlider.value = configs.turnRateConfig;
