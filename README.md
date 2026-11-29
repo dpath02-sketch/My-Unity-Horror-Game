@@ -20,6 +20,7 @@ Development Progress:
 Bugs:
 <ul>
 	<li><s>Sprinting into the corner of a room causes you to clip out of the map</s><br>Switched from pure translate to physics</li>
+	<li>Picking up items in the center room is slightly un-repsonsive<li>
 </ul>
 Credits:
 <ul>

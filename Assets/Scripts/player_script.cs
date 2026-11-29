@@ -84,7 +84,7 @@ public class player_script : MonoBehaviour, IConfigs
             // Starve
             if (hunger <= 0)
             {
-                // Alive = false; Now Not Yet
+                Alive = false;
             }
             // Holding items
             ItemHandler();
@@ -117,7 +117,7 @@ public class player_script : MonoBehaviour, IConfigs
         }
     }
 
-    private void ItemHandler() //TODO item pickup is a little un-responsive. Check if the raycast is clear
+    private void ItemHandler() //TODO item pickup is a little un-responsive. Check if the raycast is clear. Seems to be mainly in center room
     {
         if (InputSystem.actions.FindAction("ItemDrop").WasPressedThisFrame())
         {
@@ -135,8 +135,8 @@ public class player_script : MonoBehaviour, IConfigs
                 }
                 item = hits[0].collider.GetComponent<Item>();
                 hits[0].collider.enabled = false;
+                item.player = this; // Item might need ref to player script
             }
-            item.SetPlayer(this); // Item might need ref to player script
         }
         if (InputSystem.actions.FindAction("ItemUse").WasPressedThisFrame() && item != null)
         {
@@ -159,8 +159,8 @@ public class player_script : MonoBehaviour, IConfigs
             item.transform.position = transform.position + transform.right * 0.75F;
             item.transform.localScale = new Vector3(1, 1, 1);
             Item itemScript = item.GetComponent<Item>();
-            itemScript.SetSafety(new List<RoomScript>());
-            itemScript.SetImmunity(1);
+            itemScript.safety = new List<RoomScript>();
+            itemScript.immunity = 1;
             item.GetComponent<Collider>().enabled = true;
             Rigidbody itemRigidbody = item.GetComponent<Rigidbody>();
             if (itemRigidbody != null)
@@ -277,5 +277,15 @@ public class player_script : MonoBehaviour, IConfigs
     public void SetHunger(float value)
     {
         hunger = value;
+    }
+
+    public Item GetItem()
+    {
+        return item;
+    }
+
+    public void SetItem(Item value)
+    {
+        item = value;
     }
 }

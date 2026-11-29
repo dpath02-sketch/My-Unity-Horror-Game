@@ -25,7 +25,7 @@ public class RoomScript : MonoBehaviour
         if (other.tag == "is_item")
         {
             Item otherScript = other.GetComponent<Item>(); // Finally taking on some better coding habbits
-            otherScript.GetSafety().Add(this);
+            otherScript.safety.Add(this);
             itemRefs.Add(otherScript);
         }
         else if (other.tag == "is_player")
@@ -41,7 +41,7 @@ public class RoomScript : MonoBehaviour
         if (other.tag == "is_item")
         {
             Item otherScript = other.GetComponent<Item>();
-            otherScript.GetSafety().Remove(this);
+            otherScript.safety.Remove(this);
             itemRefs.Remove(otherScript);
         }
         else if (other.tag == "is_player")
@@ -59,12 +59,22 @@ public class RoomScript : MonoBehaviour
             for (int i = 0; i < itemRefs.Count; i += 1)
             {
                 Item item = itemRefs[i];
-                item.GetSafety().Remove(this);
+                item.safety.Remove(this);
             }
         }
         if (playerRef != null)
         {
             playerRef.GetSafety().Remove(this);
         }
+    }
+
+    public List<Item> GetItems()
+    {
+        return itemRefs;
+    }
+
+    public void SetItems(List<Item> value)
+    {
+        itemRefs = value;
     }
 }
