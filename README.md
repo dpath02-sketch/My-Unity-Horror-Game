@@ -17,7 +17,7 @@ Development Progress:
 	<li>Movement</li>
     <li>Room generation</li>
     <li>Enemy sphere!</li>
-	<li>>Menu</li>
+	<li>Menu</li>
 </ul>
 <img width="480" alt="main image" src="https://github.com/user-attachments/assets/13e6880b-6db9-4f0e-a54a-f7dc335aaccd" /><br>
 Bugs:
