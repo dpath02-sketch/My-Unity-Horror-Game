@@ -2,12 +2,15 @@
 <p>My first Unity game. It takes heavy inspiration from Roblox: Doors.</p>
 <img width="480" height="270" alt="tree room" src="https://github.com/user-attachments/assets/e468931a-a3ca-4140-9a6c-776e0d6a46dd" /><br>
 <p>https://dpath02.itch.io/exit-not-found<br>
-To play the game just download the zip file, extract it, and run My Project.exe</p>
+To play the game just download the zip file, extract it, and run "My Project.exe"</p>
 Controls:
 <ul>
 	<li>wasd to move</li>
 	<li>space to jump</li>
 	<li>escape to unlock the mouse and go back to the menu</li>
+	<li>M1 to pick-up</li>
+	<li>M2 to use</li>
+	<li>Q to drop</li>
 </ul>
 Development Progress:
 <ul>
@@ -21,6 +24,7 @@ Bugs:
 <ul>
 	<li><s>Sprinting into the corner of a room causes you to clip out of the map</s><br>Switched from pure translate to physics</li>
 	<li>Picking up items in the center room is slightly un-repsonsive<li>
+	<li>Scratch that the raycasts and phyiscs are just buggy and inconsistant</li>
 </ul>
 Credits:
 <ul>
