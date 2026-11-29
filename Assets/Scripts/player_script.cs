@@ -128,7 +128,8 @@ public class player_script : MonoBehaviour, IConfigs
             item.GetComponent<Collider>().enabled = true;
             if (item.GetComponent<Rigidbody>() != null)
             {
-                item.GetComponent<Rigidbody>().velocity = new Vector3(0, 0, 0);
+                item.GetComponent<Rigidbody>().velocity = who.velocity;
+                item.GetComponent<Rigidbody>().angularVelocity = new Vector3(0, 0, 0);
             }
             item = null;
         }
