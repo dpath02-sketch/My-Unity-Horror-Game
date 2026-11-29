@@ -14,7 +14,6 @@ public class enemy1 : MonoBehaviour
     private float StompCooldown = 0;
     [SerializeField]
     private float wait = 2.47F;
-    public string DeathScene = "MainMenu";
     public AudioSource Stomp;
     // Start is called before the first frame update
     void Start()

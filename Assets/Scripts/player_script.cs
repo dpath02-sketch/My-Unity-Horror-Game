@@ -19,6 +19,7 @@ public class player_script : MonoBehaviour, IConfigs
     public AudioSource EwICantMusic;
     public Slider energyBar;
     public Transform hand;
+    private List<RoomScript> safety = new List<RoomScript>();
     private Item item;
     private float cam_x = 0;
     private bool Alive = true;
@@ -93,6 +94,15 @@ public class player_script : MonoBehaviour, IConfigs
         }
     }
 
+    void LateUpdate()
+    {
+        if (safety.Count == 0)
+        {
+            Debug.Log("Oh dear..."); //TODO probably should do smthn else like send to last "safe" spot. that's probably post save stuff
+            Alive = false;            
+        }
+    }
+
     private void ItemHandler()
     {
         if (InputSystem.actions.FindAction("Drop").WasPressedThisFrame())
@@ -127,13 +137,17 @@ public class player_script : MonoBehaviour, IConfigs
         if (item != null)
         {
             //TODO better drop mechanic; look at other games
-            item.transform.position = transform.position + transform.right * 1;
+            item.transform.position = transform.position + transform.right * 0.75F;
             item.transform.localScale = new Vector3(1, 1, 1);
+            Item itemScript = item.GetComponent<Item>();
+            itemScript.SetSafety(new List<RoomScript>());
+            itemScript.SetImmunity(1);
             item.GetComponent<Collider>().enabled = true;
-            if (item.GetComponent<Rigidbody>() != null)
+            Rigidbody itemRigidbody = item.GetComponent<Rigidbody>();
+            if (itemRigidbody != null)
             {
-                item.GetComponent<Rigidbody>().velocity = who.velocity;
-                item.GetComponent<Rigidbody>().angularVelocity = new Vector3(0, 0, 0);
+                itemRigidbody.velocity = who.velocity;
+                itemRigidbody.angularVelocity = new Vector3(0, 0, 0);
             }
             item = null;
         }
@@ -224,5 +238,15 @@ public class player_script : MonoBehaviour, IConfigs
     {
         configs.turnRateConfig = this.camera_sensitivity;
         configs.fovConfig = this.cam.fieldOfView * this.cam.aspect; //FOV is measured vertically so i multiply by width/height
+    }
+
+    public List<RoomScript> GetSafety()
+    {
+        return safety;
+    }
+
+    public void SetSafety(List<RoomScript> value)
+    {
+        safety = value;
     }
 }

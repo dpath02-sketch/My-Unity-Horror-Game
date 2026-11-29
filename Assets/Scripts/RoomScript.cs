@@ -1,0 +1,70 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class RoomScript : MonoBehaviour
+{
+    public GameObject room;
+    public string roomType;
+    private List<Item> itemRefs = new List<Item>();
+    private player_script playerRef = null;
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.tag == "is_item")
+        {
+            Item otherScript = other.GetComponent<Item>(); // Finally taking on some better coding habbits
+            otherScript.GetSafety().Add(this);
+            itemRefs.Add(otherScript);
+        }
+        else if (other.tag == "is_player")
+        {
+            player_script otherScript = other.GetComponent<player_script>();
+            otherScript.GetSafety().Add(this);
+            playerRef = otherScript;
+        }
+    }
+
+    void OnTriggerExit(Collider other)
+    {
+        if (other.tag == "is_item")
+        {
+            Item otherScript = other.GetComponent<Item>();
+            otherScript.GetSafety().Remove(this);
+            itemRefs.Remove(otherScript);
+        }
+        else if (other.tag == "is_player")
+        {
+            player_script otherScript = other.GetComponent<player_script>();
+            otherScript.GetSafety().Remove(this);
+            playerRef = null;
+        }
+    }
+
+    void OnDestroy()
+    {
+        if (itemRefs.Count > 0)
+        {
+            for (int i = 0; i < itemRefs.Count; i += 1)
+            {
+                Item item = itemRefs[i];
+                item.GetSafety().Remove(this);
+            }
+        }
+        if (playerRef != null)
+        {
+            playerRef.GetSafety().Remove(this);
+        }
+    }
+}
