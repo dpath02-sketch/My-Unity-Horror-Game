@@ -18,6 +18,7 @@ public class player_script : MonoBehaviour, IConfigs
     public Image Vignette;
     public AudioSource EwICantMusic;
     public Slider energyBar;
+    public Slider hungerBar;
     public Transform hand;
     private List<RoomScript> safety = new List<RoomScript>();
     private Item item;
@@ -29,6 +30,7 @@ public class player_script : MonoBehaviour, IConfigs
     private float jumpSpeed = 4;
     private bool running = false;
     private float energy = 2;
+    private float hunger = 60;
     private float walkCost = 0.5F;
     private float runCost = 1.5F;
     private bool sprintToggle = true;
@@ -72,6 +74,22 @@ public class player_script : MonoBehaviour, IConfigs
             ColorBlock energyColourBlock = energyBar.colors;
             energyColourBlock.disabledColor = new Color(energyColourBlock.disabledColor.r, energyColourBlock.disabledColor.g, energyColourBlock.disabledColor.b, 1 - energy / 2);
             energyBar.colors = energyColourBlock;
+            // Hunger
+            if (hunger > 60)
+            {
+                hunger = 60;
+            }
+            hunger -= Time.deltaTime;
+            hungerBar.value = hunger / 60;
+            // Fade bar when full
+            ColorBlock hungerColourBlock = hungerBar.colors;
+            hungerColourBlock.disabledColor = Color.Lerp(new Color(1, 0, 0), new Color(0, 1, 1), hunger / 60);
+            hungerBar.colors = hungerColourBlock;
+            // Starve
+            if (hunger <= 0)
+            {
+                // Alive = false; Now Not Yet
+            }
             // Holding items
             ItemHandler();
         }
@@ -99,13 +117,13 @@ public class player_script : MonoBehaviour, IConfigs
         if (safety.Count == 0)
         {
             Debug.Log("Oh dear..."); //TODO probably should do smthn else like send to last "safe" spot. that's probably post save stuff
-            Alive = false;            
+            Alive = false;
         }
     }
 
-    private void ItemHandler()
+    private void ItemHandler() //TODO item pickup is a little un-responsive. Check if the raycast is clear
     {
-        if (InputSystem.actions.FindAction("Drop").WasPressedThisFrame())
+        if (InputSystem.actions.FindAction("ItemDrop").WasPressedThisFrame())
         {
             DropItem(ref item);
         }
@@ -122,6 +140,10 @@ public class player_script : MonoBehaviour, IConfigs
                 item = hits[0].collider.GetComponent<Item>();
                 hits[0].collider.enabled = false;
             }
+        }
+        if (InputSystem.actions.FindAction("ItemUse").WasPressedThisFrame())
+        {
+            item.Use();
         }
         // If you have an item hold it
         if (item != null)

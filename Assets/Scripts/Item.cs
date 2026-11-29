@@ -27,6 +27,11 @@ public class Item : MonoBehaviour
         }
     }
 
+    public void Use()
+    {
+        
+    }
+
     public List<RoomScript> GetSafety()
     {
         return safety;
