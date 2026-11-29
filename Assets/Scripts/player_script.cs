@@ -75,10 +75,6 @@ public class player_script : MonoBehaviour, IConfigs
             energyColourBlock.disabledColor = new Color(energyColourBlock.disabledColor.r, energyColourBlock.disabledColor.g, energyColourBlock.disabledColor.b, 1 - energy / 2);
             energyBar.colors = energyColourBlock;
             // Hunger
-            if (hunger > 60)
-            {
-                hunger = 60;
-            }
             hunger -= Time.deltaTime;
             hungerBar.value = hunger / 60;
             // Fade bar when full
@@ -140,8 +136,9 @@ public class player_script : MonoBehaviour, IConfigs
                 item = hits[0].collider.GetComponent<Item>();
                 hits[0].collider.enabled = false;
             }
+            item.SetPlayer(this); // Item might need ref to player script
         }
-        if (InputSystem.actions.FindAction("ItemUse").WasPressedThisFrame())
+        if (InputSystem.actions.FindAction("ItemUse").WasPressedThisFrame() && item != null)
         {
             item.Use();
         }
@@ -270,5 +267,15 @@ public class player_script : MonoBehaviour, IConfigs
     public void SetSafety(List<RoomScript> value)
     {
         safety = value;
+    }
+
+    public float GetHunger()
+    {
+        return hunger;
+    }
+
+    public void SetHunger(float value)
+    {
+        hunger = value;
     }
 }
