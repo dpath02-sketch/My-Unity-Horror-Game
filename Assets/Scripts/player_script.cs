@@ -67,6 +67,10 @@ public class player_script : MonoBehaviour, IConfigs
                 energy = 0;
             }
             energyBar.value = energy / 2;
+            // Fade bar when full
+            ColorBlock energyColourBlock = energyBar.colors;
+            energyColourBlock.disabledColor = new Color(energyColourBlock.disabledColor.r, energyColourBlock.disabledColor.g, energyColourBlock.disabledColor.b, 1 - energy / 2);
+            energyBar.colors = energyColourBlock;
             // Holding items
             ItemHandler();
         }
