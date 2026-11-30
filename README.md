@@ -3,7 +3,7 @@
 <img width="480" height="270" alt="tree room" src="https://github.com/user-attachments/assets/e468931a-a3ca-4140-9a6c-776e0d6a46dd" /><br>
 <p>https://dpath02.itch.io/exit-not-found<br>
 To play the game just download the zip file, extract it, and run "My Project.exe"</p>
-Controls:
+<h2>Controls</h2>
 <ul>
 	<li>wasd to move</li>
 	<li>space to jump</li>
@@ -12,7 +12,7 @@ Controls:
 	<li>M2 to use</li>
 	<li>Q to drop</li>
 </ul>
-Development Progress:
+<h2>Development Progress</h2>
 <ul>
 	<li>Movement</li>
     <li>Room generation</li>
@@ -21,13 +21,13 @@ Development Progress:
 	<li>Item framework</li>
 </ul>
 <img width="480" alt="main image" src="https://github.com/user-attachments/assets/13e6880b-6db9-4f0e-a54a-f7dc335aaccd" /><br>
-Bugs:
+<h2>Bugs</h2>
 <ul>
 	<li><s>Sprinting into the corner of a room causes you to clip out of the map</s><br>Switched from pure translate to physics</li>
 	<li>Picking up items in the center room is slightly un-repsonsive</li>
 	<li>Scratch that the raycasts and phyiscs are just buggy and inconsistant</li>
 </ul>
-Credits:
+<h2>Credits</h2>
 <ul>
 	<li></li>
 </ul>
