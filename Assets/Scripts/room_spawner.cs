@@ -8,7 +8,7 @@ public class room_spawner : MonoBehaviour
     public List<GameObject> rooms;
     public List<GameObject> enemies;
     public int room_number = 0;
-    RNG rNG = new RNG();
+    private RNG rNG = new RNG();
     // Start is called before the first frame update
     void Start()
     {

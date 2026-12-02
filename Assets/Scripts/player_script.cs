@@ -34,6 +34,7 @@ public class player_script : MonoBehaviour, IConfigs
     private float walkCost = 0.5F;
     private float runCost = 1.5F;
     private bool sprintToggle = true;
+    private Misc misc = new Misc();
 
     // Start is called before the first frame update
     void Start()
@@ -77,7 +78,7 @@ public class player_script : MonoBehaviour, IConfigs
             // Hunger
             hunger -= Time.deltaTime;
             hungerBar.value = hunger / 60;
-            // Fade bar when full
+            // Fade E -> F : R -> B
             ColorBlock hungerColourBlock = hungerBar.colors;
             hungerColourBlock.disabledColor = Color.Lerp(new Color(1, 0, 0), new Color(0, 1, 1), hunger / 60);
             hungerBar.colors = hungerColourBlock;
@@ -126,16 +127,28 @@ public class player_script : MonoBehaviour, IConfigs
         // Do you want to pick it up?
         if (InputSystem.actions.FindAction("Interact").WasPressedThisFrame())
         {
+            // Raycast
             RaycastHit[] hits = Physics.RaycastAll(cam.ScreenPointToRay(Input.mousePosition), 2);
-            if (hits.Count<RaycastHit>() != 0 && hits[0].collider.tag == "is_item")
+            // Filter and Sort
+            int hitIndex = misc.RaycastFilterAndReturnFirstIndex(hits);
+            // Did it pass the filter?
+            if (hitIndex != -1)
             {
-                if (item != null)
+                // We got 'em >:)
+                RaycastHit hit = hits[hitIndex];
+                if (hit.collider.tag == "is_item")
                 {
-                    DropItem(ref item);
+                    if (item != null)
+                    {
+                        Debug.Log("Droping item");
+                        DropItem(ref item);
+                    }
+                    // Set Item to it's script
+                    item = hit.collider.GetComponent<Item>();
+                    // Don't want it bugging physics while it's in us
+                    hit.collider.enabled = false;
+                    item.player = this; // Item might need ref to player script
                 }
-                item = hits[0].collider.GetComponent<Item>();
-                hits[0].collider.enabled = false;
-                item.player = this; // Item might need ref to player script
             }
         }
         if (InputSystem.actions.FindAction("ItemUse").WasPressedThisFrame() && item != null)

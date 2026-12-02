@@ -24,8 +24,10 @@ Development Progress:
 Bugs:
 <ul>
 	<li><s>Sprinting into the corner of a room causes you to clip out of the map</s><br>Switched from pure translate to physics</li>
-	<li>Picking up items in the center room is slightly un-repsonsive</li>
-	<li>Scratch that the raycasts and phyiscs are just buggy and inconsistant</li>
+	<li><s>Picking up items in the center room is slightly un-repsonsive</s><br>Raycasts collide with triggers. The enemy also uses raycasts though so I still have the same number of bugs</li>
+	<li><s>Scratch that the raycasts and phyiscs are just buggy and inconsistant</s></li>
+	<li><s>Enemy raycast blocked by centre room trigger. Hiding spots are planned but I'd like it to be controled</s><br>Added what I'm starting to think won't be the last custom function to get around a lack of a built-in alternative</li>
+	<li>Items despawning after walking through door. Looking into it</li>
 </ul>
 Credits:
 <ul>

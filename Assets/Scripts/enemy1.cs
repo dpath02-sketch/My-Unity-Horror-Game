@@ -14,6 +14,7 @@ public class enemy1 : MonoBehaviour
     private float StompCooldown = 0;
     [SerializeField]
     private float wait = 2.47F;
+    private Misc misc = new Misc();
     public AudioSource Stomp;
     // Start is called before the first frame update
     void Start()
@@ -57,15 +58,18 @@ public class enemy1 : MonoBehaviour
         if (other.gameObject.tag == "is_player")
         {
             //TODO also actualy model. with the idea of ramming try a 4 legged creature with eyes on the front
-            gameObject.GetComponent<SphereCollider>().enabled = false;
-            RaycastHit hit = new RaycastHit();
-            Physics.Raycast(transform.position, other.transform.position - transform.position, out hit, 7.2F);
-            gameObject.GetComponent<SphereCollider>().enabled = true;
-            if (hit.collider.tag == "is_player")
+            // Raycast to see if player is hidden
+            RaycastHit[] hits = Physics.RaycastAll(transform.position, other.transform.position - transform.position, 7.2F);
+            int hitIndex = misc.RaycastFilterAndReturnFirstIndex(hits);
+            if (hitIndex != -1)
             {
-                KnightGetAsgored.constraints = RigidbodyConstraints.None;
-                KnightGetAsgored.AddForceAtPosition(new Vector3(MathF.Cos(MathF.PI * transform.rotation.y / 180) * 10, 0, MathF.Sin(MathF.PI * transform.rotation.y / 180) * 10), transform.position);
-                other.gameObject.GetComponent<player_script>().Death();
+                RaycastHit hit = hits[hitIndex];
+                if (hit.collider.tag == "is_player")
+                {
+                    KnightGetAsgored.constraints = RigidbodyConstraints.None;
+                    KnightGetAsgored.AddForceAtPosition(new Vector3(MathF.Cos(MathF.PI * transform.rotation.y / 180) * 10, 0, MathF.Sin(MathF.PI * transform.rotation.y / 180) * 10), transform.position);
+                    other.gameObject.GetComponent<player_script>().Death();
+                }
             }
         }
         else if (other.gameObject.tag == "is_light")
