@@ -10,7 +10,7 @@ using System.Xml.Serialization;
 using UnityEngine.InputSystem;
 using System.Linq;
 
-public class player_script : MonoBehaviour, IConfigs
+public class player_script : MonoBehaviour, IConfigs //TODO make enemy use physics? seriously need to deal with the fact several rooms have objects in it's path. navmesh from door to door?
 {
     public Rigidbody who;
     public Camera cam;
