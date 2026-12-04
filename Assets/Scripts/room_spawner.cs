@@ -42,7 +42,7 @@ public class room_spawner : MonoBehaviour
         }
         else
         {
-            List<int> weights = new() {6, 2, 2, 2, 4, 2};
+            List<int> weights = new() {6, 2, 2, 2, 4, 2}; // Yeah I could simplify the weights but I like keeping the raw numbers for the sake of keeping records
             room = rNG.WeightedChoice<GameObject>(rooms, weights);
             Debug.Log("Heavy; " + room_number.ToString());
         }
