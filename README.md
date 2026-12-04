@@ -27,7 +27,7 @@ To play the game just download the zip file, extract it, and run "My Project.exe
 	<li><s>Picking up items in the center room is slightly un-repsonsive</s><br>Raycasts collide with triggers. The enemy also uses raycasts though so I still have the same number of bugs</li>
 	<li><s>Scratch that the raycasts and phyiscs are just buggy and inconsistant</s></li>
 	<li><s>Enemy raycast blocked by centre room trigger. Hiding spots are planned but I'd like it to be controled</s><br>Added what I'm starting to think won't be the last custom function to get around a lack of a built-in alternative</li>
-	<li>Items despawning after walking through door. Looking into it</li>
+	<li><s>Items</s> Apples despawn after walking through door. Looking into it</li>
 </ul>
 <h2>Credits</h2>
 <ul>

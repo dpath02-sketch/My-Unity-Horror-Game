@@ -28,12 +28,14 @@ public class RoomScript : MonoBehaviour
             Item otherScript = other.GetComponent<Item>(); // Finally taking on some better coding habbits
             otherScript.safety.Add(this);
             itemRefs.Add(otherScript);
+            otherScript.immunity = 1;
         }
         else if (other.tag == "is_player")
         {
             player_script otherScript = other.GetComponent<player_script>();
             otherScript.GetSafety().Add(this);
             playerRef = otherScript;
+            otherScript.voidImmunity = 1;
         }
     }
 

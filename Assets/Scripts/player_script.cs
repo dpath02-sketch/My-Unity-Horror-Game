@@ -20,6 +20,7 @@ public class player_script : MonoBehaviour, IConfigs
     public Slider energyBar;
     public Slider hungerBar;
     public Transform hand;
+    public float voidImmunity;
     private List<RoomScript> safety = new List<RoomScript>();
     private Item item;
     private float cam_x = 0;
@@ -89,6 +90,7 @@ public class player_script : MonoBehaviour, IConfigs
             }
             // Holding items
             ItemHandler();
+            voidImmunity -= Time.deltaTime;
         }
         else
         {
@@ -111,7 +113,7 @@ public class player_script : MonoBehaviour, IConfigs
 
     void LateUpdate()
     {
-        if (safety.Count == 0)
+        if (voidImmunity <= 0 && safety.Count == 0)
         {
             Debug.Log("Oh dear..."); //TODO probably should do smthn else like send to last "safe" spot. that's probably post save stuff
             Alive = false;

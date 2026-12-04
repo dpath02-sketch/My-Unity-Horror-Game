@@ -52,8 +52,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 27.3, y: 27.3, z: 12}
-  m_Center: {x: 0, y: 0, z: 6}
+  m_Size: {x: 27.5, y: 27.5, z: 12.2}
+  m_Center: {x: -0.1, y: 0.1, z: 5.9}
 --- !u!114 &1509585705608730532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66,8 +66,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b799c3af6b5196d4c833b236ea887147, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  room: {fileID: 0}
-  roomType: 
 --- !u!1 &2402660689940969429
 GameObject:
   m_ObjectHideFlags: 0
