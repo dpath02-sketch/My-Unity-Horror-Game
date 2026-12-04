@@ -17,6 +17,10 @@ public class Item : MonoBehaviour
     void Update()
     {
         immunity -= Time.deltaTime; // Give items immunity so triggers have time to register
+        if (gameObject.name.Contains("Apple"))
+        {
+            Debug.Log(safety.Count.ToString() + ", " + immunity.ToString("0.00"));
+        }
     }
 
     void LateUpdate()
@@ -34,6 +38,14 @@ public class Item : MonoBehaviour
         if (player.GetHunger() > 60)
         {
             player.SetHunger(60);
+        }
+    }
+
+    void OnDestroy()
+    {
+        for (int i = 0; i < safety.Count; i += 1)
+        {
+            safety[i].GetItems().Remove(this);
         }
     }
 }

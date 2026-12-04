@@ -46,12 +46,14 @@ public class RoomScript : MonoBehaviour
             Item otherScript = other.GetComponent<Item>();
             otherScript.safety.Remove(this);
             itemRefs.Remove(otherScript);
+            otherScript.immunity = 1;
         }
         else if (other.tag == "is_player")
         {
             player_script otherScript = other.GetComponent<player_script>();
             otherScript.GetSafety().Remove(this);
             playerRef = null;
+            otherScript.voidImmunity = 1;
         }
     }
 
@@ -62,7 +64,10 @@ public class RoomScript : MonoBehaviour
             for (int i = 0; i < itemRefs.Count; i += 1)
             {
                 Item item = itemRefs[i];
-                item.safety.Remove(this);
+                if (item.GetComponent<Collider>().enabled == true)
+                {
+                    item.safety.Remove(this);
+                }
             }
         }
         if (playerRef != null)
