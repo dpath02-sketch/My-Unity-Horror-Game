@@ -32,19 +32,21 @@ public class room_spawner : MonoBehaviour
         if (room_number < 3)
         {
             room = rooms[0];
+            Debug.Log("Safe; " + room_number.ToString());
         }
         else if (room_number < 39)
         {
             List<int> weights = new() {9, 2, 2, 2, 1, 2};
             room = rNG.WeightedChoice<GameObject>(rooms, weights);
+            Debug.Log("Light; " + room_number.ToString());
         }
         else
         {
             List<int> weights = new() {6, 2, 2, 2, 4, 2};
             room = rNG.WeightedChoice<GameObject>(rooms, weights);
+            Debug.Log("Heavy; " + room_number.ToString());
         }
         Instantiate(room, new Vector3(0, 0, 0), transform.rotation);
-        room_number += 1;
         // Spawn Enemy1 6 10
         if (room_number < 6)
         {
@@ -88,13 +90,13 @@ public class room_spawner : MonoBehaviour
                 Instantiate(enemies[0], new Vector3(7.2F, 1, 7.2F), Quaternion.Euler(new Vector3(0, 90, 0)));
             }
         }
+        room_number += 1;
         transform.Rotate(new Vector3(0, 0, 90));
         List<GameObject> spawned_rooms = GameObject.FindGameObjectsWithTag("is_room").ToList();
         if (spawned_rooms.Count > 3)
         {
             Destroy(spawned_rooms[0]);
         }
-        Debug.Log("Room: " + room_number.ToString());
     }
 
     private void OnTriggerEnter(Collider other)
