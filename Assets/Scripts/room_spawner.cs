@@ -29,19 +29,47 @@ public class room_spawner : MonoBehaviour
     {
         //TODO Might have to start thinking about where the game goes from here
         GameObject room = null;
-        if (room_number <= 2)
+        if (room_number < 3)
         {
             room = rooms[0];
         }
-        else if (room_number >= 3)
+        else if (room_number < 39)
         {
             List<int> weights = new() {9, 2, 2, 2, 1, 2};
-            room = rNG.WeightedChoice<GameObject>(rooms, weights);//TODO might add prog based gen
+            room = rNG.WeightedChoice<GameObject>(rooms, weights);
+        }
+        else
+        {
+            List<int> weights = new() {6, 2, 2, 2, 4, 2};
+            room = rNG.WeightedChoice<GameObject>(rooms, weights);
         }
         Instantiate(room, new Vector3(0, 0, 0), transform.rotation);
         room_number += 1;
         // Spawn Enemy1 6 10
-        if (room_number >= 6 && Random.Range(0, 10) == 0)
+        if (room_number < 6)
+        {
+            
+        }
+        else if (room_number < 39 && Random.Range(0, 10) == 0)
+        {
+            if (transform.eulerAngles.y == 180)
+            {
+                Instantiate(enemies[0], new Vector3(7.2F, 1, -7.2F), Quaternion.Euler(new Vector3(0, 180, 0)));
+            }
+            if (transform.eulerAngles.y == 270)
+            {
+                Instantiate(enemies[0], new Vector3(-7.2F, 1, -7.2F), Quaternion.Euler(new Vector3(0, 270, 0)));
+            }
+            if (transform.eulerAngles.y == 0)
+            {
+                Instantiate(enemies[0], new Vector3(-7.2F, 1, 7.2F), Quaternion.Euler(new Vector3(0, 0, 0)));
+            }
+            if (transform.eulerAngles.y == 90)
+            {
+                Instantiate(enemies[0], new Vector3(7.2F, 1, 7.2F), Quaternion.Euler(new Vector3(0, 90, 0)));
+            }
+        }
+        else if (Random.Range(0, 5) == 0)
         {
             if (transform.eulerAngles.y == 180)
             {
@@ -66,6 +94,7 @@ public class room_spawner : MonoBehaviour
         {
             Destroy(spawned_rooms[0]);
         }
+        Debug.Log("Room: " + room_number.ToString());
     }
 
     private void OnTriggerEnter(Collider other)
