@@ -17,10 +17,6 @@ public class Item : MonoBehaviour
     void Update()
     {
         immunity -= Time.deltaTime; // Give items immunity so triggers have time to register
-        if (gameObject.name.Contains("Apple"))
-        {
-            Debug.Log(safety.Count.ToString() + ", " + immunity.ToString("0.00"));
-        }
     }
 
     void LateUpdate()
