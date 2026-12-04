@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
 using Unity.VisualScripting;
@@ -26,7 +27,7 @@ public class enemy1 : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (wait < 0)
+        if (wait <= 0)
         {
             if (rotations == 4)
             {
@@ -38,6 +39,12 @@ public class enemy1 : MonoBehaviour
                 transform.position = new Vector3(transform.position.x / MathF.Abs(transform.position.x) * 7.2F, transform.position.y, transform.position.z / MathF.Abs(transform.position.z) * 7.2F);
                 transform.Rotate(new Vector3(0, 1, 0), 90F);
                 rotations += 1;
+            }
+            RaycastHit[] rHits = Physics.RaycastAll(transform.position, new Vector3(0, -1, 0), 4);
+            int index = misc.RaycastFilterAndReturnFirstIndex(rHits);
+            if (index != -1)
+            {
+                transform.position -= new Vector3(0, rHits[index].distance - 1, 0);
             }
         }
         else
