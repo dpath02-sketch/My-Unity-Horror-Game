@@ -340,6 +340,7 @@ MonoBehaviour:
   hungerBar: {fileID: 1874669220}
   hand: {fileID: 218098144}
   voidImmunity: 0
+  animation2: {fileID: 0}
 --- !u!54 &211743731
 Rigidbody:
   m_ObjectHideFlags: 0

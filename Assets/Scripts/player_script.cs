@@ -60,7 +60,6 @@ public class player_script : MonoBehaviour, IConfigs //TODO make enemy use physi
             else if (InputSystem.actions.FindAction("Move").IsPressed())
             {
                 energy -= Time.deltaTime * walkCost;
-                
             }
             energy += Time.deltaTime;
             if (energy > 2)
