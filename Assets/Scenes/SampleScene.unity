@@ -271,8 +271,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -876546973899608171, guid: 5b40bea73bc296642baf8ba41ede46e6, type: 3}
   - {fileID: -876546973899608171, guid: bb6348125b0d7724499b3ed1250ccd9f, type: 3}
+  - {fileID: -6491832042631629833, guid: bb6348125b0d7724499b3ed1250ccd9f, type: 3}
   - {fileID: 6365246106329036337, guid: bb6348125b0d7724499b3ed1250ccd9f, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -340,7 +340,6 @@ MonoBehaviour:
   hungerBar: {fileID: 1874669220}
   hand: {fileID: 218098144}
   voidImmunity: 0
-  animation2: {fileID: 0}
 --- !u!54 &211743731
 Rigidbody:
   m_ObjectHideFlags: 0
