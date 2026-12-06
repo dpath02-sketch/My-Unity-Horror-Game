@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.AI.Navigation;
 using UnityEngine;
 
 public class room_spawner : MonoBehaviour
@@ -8,6 +9,7 @@ public class room_spawner : MonoBehaviour
     public List<GameObject> rooms;
     public List<GameObject> enemies;
     public int room_number = 0;
+    public NavMeshSurface surface;
     private RNG rNG = new RNG();
     // Start is called before the first frame update
     void Start()
@@ -29,6 +31,7 @@ public class room_spawner : MonoBehaviour
     {
         //TODO Might have to start thinking about where the game goes from here
         GameObject room = null;
+        // Pick room
         if (room_number < 3)
         {
             room = rooms[0];
@@ -51,44 +54,73 @@ public class room_spawner : MonoBehaviour
         {
             
         }
-        else if (room_number < 39 && Random.Range(0, 10) == 0)
+        else if (room_number < 39)
         {
-            if (transform.eulerAngles.y == 180)
+            if (Random.Range(0, 10) == 0)
             {
-                Instantiate(enemies[0], new Vector3(7.2F, 1, -7.2F), Quaternion.Euler(new Vector3(0, 180, 0)));
-            }
-            if (transform.eulerAngles.y == 270)
-            {
-                Instantiate(enemies[0], new Vector3(-7.2F, 1, -7.2F), Quaternion.Euler(new Vector3(0, 270, 0)));
-            }
-            if (transform.eulerAngles.y == 0)
-            {
-                Instantiate(enemies[0], new Vector3(-7.2F, 1, 7.2F), Quaternion.Euler(new Vector3(0, 0, 0)));
-            }
-            if (transform.eulerAngles.y == 90)
-            {
-                Instantiate(enemies[0], new Vector3(7.2F, 1, 7.2F), Quaternion.Euler(new Vector3(0, 90, 0)));
+                enemy1 enemy;
+                if (transform.eulerAngles.y == 180)
+                {
+                    enemy = Instantiate(enemies[0], new Vector3(-1, 0.5F, -7.2F), Quaternion.Euler(new Vector3(0, 180, 0))).GetComponent<enemy1>();
+                    enemy.targets = new() {new Vector3(-7.2F, 0.5F, 0), new Vector3(0, 0.5F, 7.2F), new Vector3(7.2F, 0.5F, 0), new Vector3(0, 0.5F, -7.2F)};
+                }
+                else if (transform.eulerAngles.y == 270)
+                {
+                    enemy = Instantiate(enemies[0], new Vector3(-7.2F, 0.5F, 1), Quaternion.Euler(new Vector3(0, 270, 0))).GetComponent<enemy1>();
+                    enemy.targets = new() {new Vector3(0, 0.5F, 7.2F), new Vector3(7.2F, 0.5F, 0), new Vector3(0, 0.5F, -7.2F), new Vector3(-7.2F, 0.5F, 0)};
+                }
+                else if (transform.eulerAngles.y == 0)
+                {
+                    enemy = Instantiate(enemies[0], new Vector3(1, 0.5F, 7.2F), Quaternion.Euler(new Vector3(0, 0, 0))).GetComponent<enemy1>();
+                    enemy.targets = new() {new Vector3(7.2F, 0.5F, 0), new Vector3(0, 0.5F, -7.2F), new Vector3(-7.2F, 0.5F, 0), new Vector3(0, 0.5F, 7.2F)};
+                }
+                else if (transform.eulerAngles.y == 90)
+                {
+                    enemy = Instantiate(enemies[0], new Vector3(7.2F, 0.5F, -1), Quaternion.Euler(new Vector3(0, 90, 0))).GetComponent<enemy1>();
+                    enemy.targets = new() {new Vector3(0, 0.5F, -7.2F), new Vector3(-7.2F, 0.5F, 0), new Vector3(0, 0.5F, 7.2F), new Vector3(7.2F, 0.5F, 0)};
+                }
+                else
+                {
+                    Debug.LogWarning("room_spawner; cs:82");
+                    enemy = new enemy1();
+                }
+                enemy.surface = surface;
             }
         }
-        else if (Random.Range(0, 5) == 0)
+        else if (room_number < int.MaxValue)
         {
-            if (transform.eulerAngles.y == 180)
+            if (Random.Range(0, 5) == 0)
             {
-                Instantiate(enemies[0], new Vector3(7.2F, 1, -7.2F), Quaternion.Euler(new Vector3(0, 180, 0)));
-            }
-            if (transform.eulerAngles.y == 270)
-            {
-                Instantiate(enemies[0], new Vector3(-7.2F, 1, -7.2F), Quaternion.Euler(new Vector3(0, 270, 0)));
-            }
-            if (transform.eulerAngles.y == 0)
-            {
-                Instantiate(enemies[0], new Vector3(-7.2F, 1, 7.2F), Quaternion.Euler(new Vector3(0, 0, 0)));
-            }
-            if (transform.eulerAngles.y == 90)
-            {
-                Instantiate(enemies[0], new Vector3(7.2F, 1, 7.2F), Quaternion.Euler(new Vector3(0, 90, 0)));
+                enemy1 enemy;
+                if (transform.eulerAngles.y == 180)
+                {
+                    enemy = Instantiate(enemies[0], new Vector3(-1, 0.5F, -7.2F), Quaternion.Euler(new Vector3(0, 180, 0))).GetComponent<enemy1>();
+                    enemy.targets = new() {new Vector3(-7.2F, 0.5F, 0), new Vector3(0, 0.5F, 7.2F), new Vector3(7.2F, 0.5F, 0), new Vector3(0, 0.5F, -7.2F)};
+                }
+                else if (transform.eulerAngles.y == 270)
+                {
+                    enemy = Instantiate(enemies[0], new Vector3(-7.2F, 0.5F, 1), Quaternion.Euler(new Vector3(0, 270, 0))).GetComponent<enemy1>();
+                    enemy.targets = new() {new Vector3(0, 0.5F, 7.2F), new Vector3(7.2F, 0.5F, 0), new Vector3(0, 0.5F, -7.2F), new Vector3(-7.2F, 0.5F, 0)};
+                }
+                else if (transform.eulerAngles.y == 0)
+                {
+                    enemy = Instantiate(enemies[0], new Vector3(1, 0.5F, 7.2F), Quaternion.Euler(new Vector3(0, 0, 0))).GetComponent<enemy1>();
+                    enemy.targets = new() {new Vector3(7.2F, 0.5F, 0), new Vector3(0, 0.5F, -7.2F), new Vector3(-7.2F, 0.5F, 0), new Vector3(0, 0.5F, 7.2F)};
+                }
+                else if (transform.eulerAngles.y == 90)
+                {
+                    enemy = Instantiate(enemies[0], new Vector3(7.2F, 0.5F, -1), Quaternion.Euler(new Vector3(0, 90, 0))).GetComponent<enemy1>();
+                    enemy.targets = new() {new Vector3(0, 0.5F, -7.2F), new Vector3(-7.2F, 0.5F, 0), new Vector3(0, 0.5F, 7.2F), new Vector3(7.2F, 0.5F, 0)};
+                }
+                else
+                {
+                    Debug.LogWarning("room_spawner; cs:117");
+                    enemy = new enemy1();
+                }
+                enemy.surface = surface;
             }
         }
+        // Spawn room, increase counter, rotate, clean up
         Instantiate(room, new Vector3(0, 0, 0), transform.rotation);
         room_number += 1;
         transform.Rotate(new Vector3(0, 0, 90));

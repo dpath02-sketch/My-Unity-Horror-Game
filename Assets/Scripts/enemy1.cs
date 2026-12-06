@@ -4,47 +4,64 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using JetBrains.Annotations;
+using Unity.AI.Navigation;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class enemy1 : MonoBehaviour
 {
-    private int rotations = 0;
+    //private int rotations = 0;
     private Rigidbody KnightGetAsgored;
     private float StompCooldown = 0;
     [SerializeField]
     private float wait = 2.47F;
     private Misc misc = new Misc();
+    private NavMeshAgent agent;
+    public NavMeshSurface surface;
+    public List<Vector3> targets;
     public AudioSource Stomp;
     // Start is called before the first frame update
     void Start()
     {
         KnightGetAsgored = GameObject.Find("player").GetComponent<Rigidbody>();
         Stomp.Play();
+        agent = GetComponent<NavMeshAgent>();
+        //surface.BuildNavMesh();
+        agent.SetDestination(targets[0]);
     }
 
     // Update is called once per frame
-    void Update()
+    void Update() //TODO enemy don't be on mesh??? try setting y = 0. if so pain :(
     {
         if (wait <= 0)
         {
-            if (rotations == 4)
+            //if (rotations == 4)
+            //{
+            //    Destroy(gameObject);
+            //}
+            //transform.Translate(new Vector3(Time.deltaTime * 16, 0, 0));
+            //if (MathF.Abs(transform.position.x) > 7.2F || MathF.Abs(transform.position.z) > 7.2F)
+            //{
+            //    transform.position = new Vector3(transform.position.x / MathF.Abs(transform.position.x) * 7.2F, transform.position.y, transform.position.z / MathF.Abs(transform.position.z) * 7.2F);
+            //    transform.Rotate(new Vector3(0, 1, 0), 90F);
+            //    rotations += 1;
+            //}
+            //RaycastHit[] rHits = Physics.RaycastAll(transform.position, new Vector3(0, -1, 0), 4);
+            //int index = misc.RaycastFilterAndReturnFirstIndex(rHits);
+            //if (index != -1)
+            //{
+            //    transform.position -= new Vector3(0, rHits[index].distance - 1, 0);
+            //}
+            if (targets.Count <= 0)
             {
                 Destroy(gameObject);
             }
-            transform.Translate(new Vector3(Time.deltaTime * 16, 0, 0));
-            if (MathF.Abs(transform.position.x) > 7.2F || MathF.Abs(transform.position.z) > 7.2F)
+            if (agent.remainingDistance < 2)
             {
-                transform.position = new Vector3(transform.position.x / MathF.Abs(transform.position.x) * 7.2F, transform.position.y, transform.position.z / MathF.Abs(transform.position.z) * 7.2F);
-                transform.Rotate(new Vector3(0, 1, 0), 90F);
-                rotations += 1;
-            }
-            RaycastHit[] rHits = Physics.RaycastAll(transform.position, new Vector3(0, -1, 0), 4);
-            int index = misc.RaycastFilterAndReturnFirstIndex(rHits);
-            if (index != -1)
-            {
-                transform.position -= new Vector3(0, rHits[index].distance - 1, 0);
+                targets.RemoveAt(0);
+                agent.SetDestination(targets[0]);
             }
         }
         else

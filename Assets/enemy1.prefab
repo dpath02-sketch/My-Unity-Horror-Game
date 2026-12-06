@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 8512092780993303842}
   - component: {fileID: 4973878694945520543}
   - component: {fileID: 2564009715813782457}
+  - component: {fileID: -8382275657641310067}
   m_Layer: 3
   m_Name: enemy1
   m_TagString: Untagged
@@ -120,7 +121,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   wait: 2.47
-  DeathScene: MainMenu
+  surface: {fileID: 0}
+  targets: []
   Stomp: {fileID: 2564009715813782457}
 --- !u!82 &2564009715813782457
 AudioSource:
@@ -218,3 +220,25 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!195 &-8382275657641310067
+NavMeshAgent:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9087024287453743824}
+  m_Enabled: 1
+  m_AgentTypeID: -1372625422
+  m_Radius: 0.00001
+  m_Speed: 16
+  m_Acceleration: 1600
+  avoidancePriority: 50
+  m_AngularSpeed: 9000
+  m_StoppingDistance: 0
+  m_AutoTraverseOffMeshLink: 1
+  m_AutoBraking: 0
+  m_AutoRepath: 1
+  m_Height: 1
+  m_BaseOffset: 0
+  m_WalkableMask: 4294967295
+  m_ObstacleAvoidanceType: 4

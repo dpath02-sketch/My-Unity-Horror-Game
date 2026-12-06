@@ -64,7 +64,7 @@ public class RoomScript : MonoBehaviour
             for (int i = 0; i < itemRefs.Count; i += 1)
             {
                 Item item = itemRefs[i];
-                if (item.GetComponent<Collider>().enabled == true)
+                if (item.GetComponent<Collider>().enabled == true) // Potential edge case
                 {
                     item.safety.Remove(this);
                 }

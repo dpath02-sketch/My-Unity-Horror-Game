@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8813791342996424220}
   - component: {fileID: 1232738758680106822}
   - component: {fileID: 6796582089526748502}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Item
   m_TagString: is_item
   m_Icon: {fileID: 0}
@@ -119,6 +119,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efe5ff243a1b5a341943ba0c3674eb63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  safety: []
+  immunity: 1
+  player: {fileID: 0}
 --- !u!54 &6796582089526748502
 Rigidbody:
   m_ObjectHideFlags: 0
