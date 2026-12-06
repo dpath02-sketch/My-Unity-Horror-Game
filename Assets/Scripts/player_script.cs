@@ -171,7 +171,7 @@ public class player_script : MonoBehaviour, IConfigs //TODO make enemy use physi
         if (item != null)
         {
             //TODO better drop mechanic; look at other games
-            item.transform.position = transform.position + transform.right * 0.75F;
+            item.transform.position = transform.position + transform.right * 1 + transform.up * 1;
             item.transform.localScale = new Vector3(1, 1, 1);
             Item itemScript = item.GetComponent<Item>();
             itemScript.safety = new List<RoomScript>();

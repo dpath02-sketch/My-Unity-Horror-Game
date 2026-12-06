@@ -95,7 +95,7 @@ NavMeshProjectSettings:
     agentHeight: 1
     agentSlope: 45
     agentClimb: 0.25
-    ledgeDropHeight: 0
+    ledgeDropHeight: 1
     maxJumpAcrossDistance: 1.1
     minRegionArea: 2
     manualCellSize: 0
