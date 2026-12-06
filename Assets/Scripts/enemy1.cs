@@ -19,6 +19,7 @@ public class enemy1 : MonoBehaviour
     private float wait = 2.47F;
     private Misc misc = new Misc();
     private NavMeshAgent agent;
+    private int rotations = 0;
     public NavMeshSurface surface;
     public List<Vector3> targets;
     public AudioSource Stomp;
@@ -27,42 +28,44 @@ public class enemy1 : MonoBehaviour
     {
         KnightGetAsgored = GameObject.Find("player").GetComponent<Rigidbody>();
         Stomp.Play();
-        agent = GetComponent<NavMeshAgent>();
-        //surface.BuildNavMesh();
-        agent.SetDestination(targets[0]);
+        //TODO more navmesh stuff
+        //agent = GetComponent<NavMeshAgent>();
+        ////surface.BuildNavMesh();
+        //agent.SetDestination(targets[0]);
     }
 
     // Update is called once per frame
-    void Update() //TODO enemy don't be on mesh??? try setting y = 0. if so pain :(
+    void Update() //TODO enemy don't be on mesh??? try setting y = 0. if so pain :( ( It didnt' work :( )
     {
         if (wait <= 0)
         {
-            //if (rotations == 4)
-            //{
-            //    Destroy(gameObject);
-            //}
-            //transform.Translate(new Vector3(Time.deltaTime * 16, 0, 0));
-            //if (MathF.Abs(transform.position.x) > 7.2F || MathF.Abs(transform.position.z) > 7.2F)
-            //{
-            //    transform.position = new Vector3(transform.position.x / MathF.Abs(transform.position.x) * 7.2F, transform.position.y, transform.position.z / MathF.Abs(transform.position.z) * 7.2F);
-            //    transform.Rotate(new Vector3(0, 1, 0), 90F);
-            //    rotations += 1;
-            //}
-            //RaycastHit[] rHits = Physics.RaycastAll(transform.position, new Vector3(0, -1, 0), 4);
-            //int index = misc.RaycastFilterAndReturnFirstIndex(rHits);
-            //if (index != -1)
-            //{
-            //    transform.position -= new Vector3(0, rHits[index].distance - 1, 0);
-            //}
-            if (targets.Count <= 0)
+            if (rotations == 4)
             {
                 Destroy(gameObject);
             }
-            if (agent.remainingDistance < 2)
+            transform.Translate(new Vector3(Time.deltaTime * 16, 0, 0));
+            if (MathF.Abs(transform.position.x) > 7.2F || MathF.Abs(transform.position.z) > 7.2F)
             {
-                targets.RemoveAt(0);
-                agent.SetDestination(targets[0]);
+                transform.position = new Vector3(transform.position.x / MathF.Abs(transform.position.x) * 7.2F, transform.position.y, transform.position.z / MathF.Abs(transform.position.z) * 7.2F);
+                transform.Rotate(new Vector3(0, 1, 0), 90F);
+                rotations += 1;
             }
+            RaycastHit[] rHits = Physics.RaycastAll(transform.position, new Vector3(0, -1, 0), 4);
+            int index = misc.RaycastFilterAndReturnFirstIndex(rHits);
+            if (index != -1)
+            {
+                transform.position -= new Vector3(0, rHits[index].distance - 1, 0);
+            }
+            //TODO navmesh AI so it goes around stuff properly and isn't Time.deltaTime dependant
+            //if (targets.Count <= 0)
+            //{
+            //    Destroy(gameObject);
+            //}
+            //if (agent.remainingDistance < 2)
+            //{
+            //    targets.RemoveAt(0);
+            //    agent.SetDestination(targets[0]);
+            //}
         }
         else
         {
