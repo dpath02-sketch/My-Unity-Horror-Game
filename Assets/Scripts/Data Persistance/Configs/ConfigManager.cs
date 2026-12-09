@@ -42,7 +42,7 @@ public class ConfigManager : MonoBehaviour
         {
             configUser.LoadConfigs(configs);
         }
-        Debug.Log("Loaded:\n" + configs);
+        Debug.Log("Loaded:\n" + configs.ToString());
     }
 
     public void SaveConfigs()
@@ -52,7 +52,7 @@ public class ConfigManager : MonoBehaviour
         {
             configUser.SaveConfigs(ref configs);
         }
-        Debug.Log("Saved:\n" + configs);
+        Debug.Log("Saved:\n" + configs.ToString());
         //save to file
         configHandler.Save(configs);
     }

@@ -14,6 +14,8 @@ public class MainMenuScript : MonoBehaviour, IConfigs
     public Slider fovSlider;
     public TextMeshProUGUI fovText;
     public Toggle sprintToggle;
+    public Slider volumeSlider;
+    public TextMeshProUGUI volumeText;
     public List<Image> settingsImages;
     public List<TextMeshProUGUI> settingsTexts;
     public List<Slider> settingsSliders;
@@ -115,6 +117,11 @@ public class MainMenuScript : MonoBehaviour, IConfigs
         fovText.text = fovSlider.value.ToString() + " degrees";
     }
 
+    public void VolumeUpdate()
+    {
+        volumeText.text = volumeSlider.value.ToString() + "%";
+    }
+
     // Gotta get em configs
     public void LoadConfigs(Configs configs)
     {
@@ -123,6 +130,8 @@ public class MainMenuScript : MonoBehaviour, IConfigs
         fovSlider.value = configs.fovConfig;
         FovUpdate();
         sprintToggle.isOn = configs.sprintToggle;
+        volumeSlider.value = configs.volume;
+        VolumeUpdate();
     }
 
     public void SaveConfigs(ref Configs configs)
