@@ -24,10 +24,12 @@ To play the game just download the zip file, extract it, and run "My Project.exe
 <h2>Bugs</h2>
 <ul>
 	<li><s>Sprinting into the corner of a room causes you to clip out of the map</s><br>Switched from pure translate to physics</li>
-	<li><s>Picking up items in the center room is slightly un-repsonsive</s><br>Raycasts collide with triggers. The enemy also uses raycasts though so I still have the same number of bugs</li>
+	<li><s>Picking up items in the center room is slightly un-repsonsive</s><br>Raycasts collide with triggers; The enemy also uses raycasts though so I still have the same number of bugs</li>
 	<li><s>Scratch that the raycasts and phyiscs are just buggy and inconsistant</s></li>
-	<li><s>Enemy raycast blocked by centre room trigger. Hiding spots are planned but I'd like it to be controled</s><br>Added what I'm starting to think won't be the last custom function to get around a lack of a built-in alternative</li>
-	<li><s><s>Items</s> Apples despawn after walking through door. Looking into it</s><br>Stopped rooms removing reference on destroy</li>
+	<li><s>Enemy raycast blocked by centre room trigger; Hiding spots are planned but I'd like it to be controled</s><br>Added what I'm starting to think won't be the last custom function to get around a lack of a built-in alternative</li>
+	<li><s><s>Items</s> Apples despawn after walking through door; Looking into it</s><br>Stopped rooms removing reference on destroy</li>
+	<li>Items can be dropped through walls; I know why but don't how to fix it</li>
+	<li>Enemy Navmesh agent doesn't register as on the navmesh; Currently dissabled</li>
 </ul>
 <h2>Credits</h2>
 <ul>
