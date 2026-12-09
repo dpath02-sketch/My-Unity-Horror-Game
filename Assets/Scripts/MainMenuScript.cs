@@ -139,5 +139,6 @@ public class MainMenuScript : MonoBehaviour, IConfigs
         configs.turnRateConfig = sensitivitySlider.value;
         configs.fovConfig = fovSlider.value;
         configs.sprintToggle = sprintToggle.isOn;
+        configs.volume = volumeSlider.value;
     }
 }
