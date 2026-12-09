@@ -16,6 +16,8 @@ public class MainMenuScript : MonoBehaviour, IConfigs
     public Toggle sprintToggle;
     public Slider volumeSlider;
     public TextMeshProUGUI volumeText;
+    public Slider musicSlider;
+    public TextMeshProUGUI musicText;
     public List<Image> settingsImages;
     public List<TextMeshProUGUI> settingsTexts;
     public List<Slider> settingsSliders;
@@ -120,6 +122,11 @@ public class MainMenuScript : MonoBehaviour, IConfigs
     public void VolumeUpdate()
     {
         volumeText.text = volumeSlider.value.ToString() + "%";
+    }
+
+    public void MusicUpdate()
+    {
+        musicText.text = musicSlider.value.ToString() + "%";
     }
 
     // Gotta get em configs
