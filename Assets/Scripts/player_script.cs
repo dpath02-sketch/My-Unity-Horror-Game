@@ -9,6 +9,7 @@ using UnityEngine.SceneManagement;
 using System.Xml.Serialization;
 using UnityEngine.InputSystem;
 using System.Linq;
+using UnityEngine.Audio;
 
 public class player_script : MonoBehaviour, IConfigs //TODO make enemy use physics? seriously need to deal with the fact several rooms have objects in it's path. navmesh from door to door?
 {
@@ -20,7 +21,9 @@ public class player_script : MonoBehaviour, IConfigs //TODO make enemy use physi
     public Slider energyBar;
     public Slider hungerBar;
     public Transform hand;
-    public float voidImmunity;
+    public float voidImmunity = 1;
+    public AudioMixer main;
+    private float mainVolume = 100;
     private List<RoomScript> safety = new List<RoomScript>();
     private Item item;
     private float cam_x = 0;
@@ -265,12 +268,16 @@ public class player_script : MonoBehaviour, IConfigs //TODO make enemy use physi
         this.camera_sensitivity = configs.turnRateConfig;
         this.cam.fieldOfView = configs.fovConfig / this.cam.aspect; //FOV is vertical, div horizontal by width/height or mul by height/width
         this.sprintToggle = configs.sprintToggle;
+        this.mainVolume = configs.volume;
+        main.SetFloat("main", Mathf.Log10(mainVolume / 100) * 100 / 3);
     }
 
     public void SaveConfigs(ref Configs configs)
     {
         configs.turnRateConfig = this.camera_sensitivity;
         configs.fovConfig = this.cam.fieldOfView * this.cam.aspect; //FOV is measured vertically so i multiply by width/height
+        configs.sprintToggle = this.sprintToggle;
+        configs.volume = this.mainVolume;
     }
 
     public List<RoomScript> GetSafety()

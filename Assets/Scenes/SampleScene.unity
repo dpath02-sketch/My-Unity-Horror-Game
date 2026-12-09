@@ -339,7 +339,8 @@ MonoBehaviour:
   energyBar: {fileID: 1639383494}
   hungerBar: {fileID: 1874669220}
   hand: {fileID: 218098144}
-  voidImmunity: 0
+  voidImmunity: 1
+  main: {fileID: 24100000, guid: 790322b54e3b7724e94cf9d66799639e, type: 2}
 --- !u!54 &211743731
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -399,7 +400,7 @@ AudioSource:
   m_GameObject: {fileID: 211743723}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 24300002, guid: 790322b54e3b7724e94cf9d66799639e, type: 2}
   m_audioClip: {fileID: 8300000, guid: ac4d8aabc2ef2c74b99054a6061e1ab2, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 0.25
