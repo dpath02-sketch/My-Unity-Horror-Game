@@ -22,7 +22,7 @@ public class SaveManager : MonoBehaviour
         instance = this;
     }
 
-    public void NewConfigs()
+    public void NewSave()
     {
         this.saves = new Saves();
     }
