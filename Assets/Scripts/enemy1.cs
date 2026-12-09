@@ -84,7 +84,7 @@ public class enemy1 : MonoBehaviour
     {
         if (other.gameObject.tag == "is_player")
         {
-            //TODO also actualy model. with the idea of ramming try a 4 legged creature with eyes on the front
+            //TODO finish model
             // Raycast to see if player is hidden
             RaycastHit[] hits = Physics.RaycastAll(transform.position, other.transform.position - transform.position, 7.2F);
             int hitIndex = misc.RaycastFilterAndReturnFirstIndex(hits);

@@ -120,7 +120,7 @@ public class player_script : MonoBehaviour, IConfigs //TODO make enemy use physi
         }
     }
 
-    private void ItemHandler() //TODO item pickup is a little un-responsive. Check if the raycast is clear. Seems to be mainly in center room
+    private void ItemHandler()
     {
         if (InputSystem.actions.FindAction("ItemDrop").WasPressedThisFrame())
         {
