@@ -11,7 +11,7 @@ using UnityEngine.InputSystem;
 using System.Linq;
 using UnityEngine.Audio;
 
-public class player_script : MonoBehaviour, IConfigs //TODO make enemy use physics? seriously need to deal with the fact several rooms have objects in it's path. navmesh from door to door?
+public class player_script : MonoBehaviour, IConfigs //TODO without 1s immunity player sometimes dies on spawn.
 {
     public Rigidbody who;
     public Camera cam;
@@ -24,6 +24,7 @@ public class player_script : MonoBehaviour, IConfigs //TODO make enemy use physi
     public float voidImmunity = 1;
     public AudioMixer main;
     private float mainVolume = 100;
+    private float musicVolume = 100;
     private List<RoomScript> safety = new List<RoomScript>();
     private Item item;
     private float cam_x = 0;
@@ -266,18 +267,20 @@ public class player_script : MonoBehaviour, IConfigs //TODO make enemy use physi
     public void LoadConfigs(Configs configs)
     {
         this.camera_sensitivity = configs.turnRateConfig;
-        this.cam.fieldOfView = configs.fovConfig / this.cam.aspect; //FOV is vertical, div horizontal by width/height or mul by height/width
+        this.cam.fieldOfView = configs.fovConfig / this.cam.aspect; // FOV is vertical, div horizontal by width/height or mul by height/width
         this.sprintToggle = configs.sprintToggle;
         this.mainVolume = configs.volume;
-        main.SetFloat("main", Mathf.Log10(mainVolume / 100) * 100 / 3);
+        main.SetFloat("main", Mathf.Log10(mainVolume / 100) * 100 / 3); // Not entirely sure how but it works
+        main.SetFloat("music", Mathf.Log10(musicVolume / 100) * 100 / 3);
     }
 
     public void SaveConfigs(ref Configs configs)
     {
         configs.turnRateConfig = this.camera_sensitivity;
-        configs.fovConfig = this.cam.fieldOfView * this.cam.aspect; //FOV is measured vertically so i multiply by width/height
+        configs.fovConfig = this.cam.fieldOfView * this.cam.aspect; // FOV is measured vertically so i multiply by width/height
         configs.sprintToggle = this.sprintToggle;
         configs.volume = this.mainVolume;
+        configs.volumeMusic = this.musicVolume;
     }
 
     public List<RoomScript> GetSafety()
