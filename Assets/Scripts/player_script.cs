@@ -116,10 +116,13 @@ public class player_script : MonoBehaviour, IConfigs //TODO without 1s immunity 
 
     void LateUpdate()
     {
-        if (voidImmunity <= 0 && safety.Count == 0)
+        if (voidImmunity <= 0)
         {
             Debug.Log("Oh dear..."); //TODO probably should do smthn else like send to last "safe" spot. that's probably post save stuff
-            Alive = false;
+            if (safety.Count == 0)
+            {
+                Alive = false;
+            }
         }
     }
 

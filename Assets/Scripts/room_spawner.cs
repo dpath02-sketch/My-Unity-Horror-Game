@@ -187,7 +187,7 @@ public class room_spawner : MonoBehaviour, ISaves
         {
             int index;
             Quaternion rotation;
-            SerialiseRoom(rooms[i], out index, out rotation);
+            SerialiseRoom(GameObject.FindGameObjectsWithTag("is_room")[i], out index, out rotation);
             indexes.Add(index);
             rotations.Add(rotation);
         }
