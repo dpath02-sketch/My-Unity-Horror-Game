@@ -30,7 +30,7 @@ public class LordOfItems : MonoBehaviour, ISaves
         
     }
 
-    public void LoadSave(Saves saves)
+    public void LoadSave(Saves saves) //TODO eepy but game is die so yeah write devlog 1st then bewear of unity freeze
     {
         for (int i = 0; i < saves.itemIndexes.Count; i += 0)
         {
