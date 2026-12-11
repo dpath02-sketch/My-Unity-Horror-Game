@@ -10,10 +10,12 @@ public class UIBehaviourScript : MonoBehaviour
     public Image Exit;
     public TextMeshProUGUI ExitText;
     public Button ExitButton;
+    public TextMeshProUGUI roomCounter;
     bool Escaped = false;
     // Start is called before the first frame update
     void Start()
     {
+        // Hide menu
         Exit.color = new Color(0, 0, 0, 0);
         ExitText.color = new Color(0, 0, 0, 0);
         ExitButton.interactable = false;
@@ -51,6 +53,12 @@ public class UIBehaviourScript : MonoBehaviour
     }
     public void Quit()
     {
+        ConfigManager.instance.SaveConfigs();
         SceneManager.LoadScene("MainMenu");
+    }
+
+    public void SetRoom(int value)
+    {
+        roomCounter.text = (value - 3).ToString();
     }
 }

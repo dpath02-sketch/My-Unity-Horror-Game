@@ -6,9 +6,13 @@ using UnityEngine;
 public class Saves
 {
     public int room;
+    public List<int> roomIndexes;
+    public List<Quaternion> roomRotations;
     public Saves()
     {
         room = 0;
+        roomIndexes = new() {0, 0, 0};
+        roomRotations = null; //TODO f###ing quaternions
     }
 
     public override string ToString()

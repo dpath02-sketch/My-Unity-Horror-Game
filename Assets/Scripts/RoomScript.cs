@@ -7,6 +7,7 @@ public class RoomScript : MonoBehaviour
     //TODO could be useful
     // public GameObject room;
     // public string roomType;
+    public int roomPrefab;
     private List<Item> itemRefs = new List<Item>();
     private player_script playerRef = null;
     // Start is called before the first frame update

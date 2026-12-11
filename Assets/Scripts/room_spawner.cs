@@ -1,23 +1,22 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.AI.Navigation;
 using UnityEngine;
 
-public class room_spawner : MonoBehaviour
+public class room_spawner : MonoBehaviour, ISaves
 {
     public List<GameObject> rooms;
     public List<GameObject> enemies;
     public int room_number = 0;
     public NavMeshSurface surface;
+    public UIBehaviourScript uIBehaviourScript;
     private RNG rNG = new RNG();
     // Start is called before the first frame update
     void Start()
     {
-        for (int i = 0; i < 3; i++)
-        {
-            spawn_room();
-        }
+        
     }
 
     // Update is called once per frame
@@ -26,27 +25,51 @@ public class room_spawner : MonoBehaviour
 
     }
 
+    private void InitRooms(List<GameObject> rooms, bool fromSave = false, int lastRoomNumber = 0, List<int> roomIndexs = null, List<Quaternion> rotations = null)
+    {
+        if (fromSave)
+        {
+            room_number = lastRoomNumber;
+            for (int i = 0; i < 3; i += 1)
+            {
+                Instantiate(rooms[roomIndexs[i]], new Vector3(0, 0, 0), rotations[i]); // Not increasing room_number since the last save would've accounted for these rooms
+            }
+        }
+        else
+        {
+            room_number = lastRoomNumber;
+            for (int i = 0; i < 3; i += 1)
+            {
+                spawn_room();
+            }
+        }
+    }
+
     [ContextMenu("Spawn room")]
     public void spawn_room()
     {
         //TODO Might have to start thinking about where the game goes from here
         GameObject room = null;
+        int roomIndex = 0;
         // Pick room
         if (room_number < 3)
         {
-            room = rooms[0];
+            roomIndex = 0;
+            room = rooms[roomIndex];
             Debug.Log("Safe; " + room_number.ToString());
         }
         else if (room_number < 39)
         {
             List<int> weights = new() {9, 2, 2, 2, 1, 2};
-            room = rNG.WeightedChoice<GameObject>(rooms, weights);
+            roomIndex = rNG.WeightedChoiceIndex<GameObject>(rooms, weights);
+            room = rooms[roomIndex];
             Debug.Log("Light; " + room_number.ToString());
         }
         else
         {
             List<int> weights = new() {6, 2, 2, 2, 4, 2}; // Yeah I could simplify the weights but I like keeping the raw numbers for the sake of keeping records
-            room = rNG.WeightedChoice<GameObject>(rooms, weights);
+            roomIndex = rNG.WeightedChoiceIndex<GameObject>(rooms, weights);
+            room = rooms[roomIndex];
             Debug.Log("Heavy; " + room_number.ToString());
         }
         // Spawn Enemy1 6 10
@@ -56,7 +79,7 @@ public class room_spawner : MonoBehaviour
         }
         else if (room_number < 39)
         {
-            if (Random.Range(0, 10) == 0)
+            if (UnityEngine.Random.Range(0, 10) == 0)
             {
                 enemy1 enemy;
                 if (transform.eulerAngles.y == 180)
@@ -89,7 +112,7 @@ public class room_spawner : MonoBehaviour
         }
         else if (room_number < int.MaxValue)
         {
-            if (Random.Range(0, 5) == 0)
+            if (UnityEngine.Random.Range(0, 5) == 0)
             {
                 enemy1 enemy;
                 if (transform.eulerAngles.y == 180)
@@ -121,7 +144,7 @@ public class room_spawner : MonoBehaviour
             }
         }
         // Spawn room, increase counter, rotate, clean up
-        Instantiate(room, new Vector3(0, 0, 0), transform.rotation);
+        Instantiate(room, new Vector3(0, 0, 0), transform.rotation).GetComponentInChildren<RoomScript>().roomPrefab = roomIndex;
         room_number += 1;
         transform.Rotate(new Vector3(0, 0, 90));
         List<GameObject> spawned_rooms = GameObject.FindGameObjectsWithTag("is_room").ToList();
@@ -136,6 +159,46 @@ public class room_spawner : MonoBehaviour
         if(other.gameObject.tag == "is_player")
         {
             spawn_room();
+            SaveManager.instance.SaveSave();
+            uIBehaviourScript.SetRoom(room_number);
         }
+    }
+
+    public void LoadSave(Saves saves)
+    {
+        this.room_number = saves.room;
+        uIBehaviourScript.SetRoom(room_number);
+        if (room_number == 0)
+        {
+            InitRooms(rooms);
+        }
+        else
+        {
+            InitRooms(rooms, true, room_number, saves.roomIndexes, saves.roomRotations);
+        }
+    }
+
+    public void SaveSave(ref Saves saves)
+    {
+        saves.room = this.room_number;
+        List<int> indexes = new List<int>();
+        List<Quaternion> rotations = new List<Quaternion>();
+        for (int i = 0; i < 3; i += 1)
+        {
+            int index;
+            Quaternion rotation;
+            SerialiseRoom(rooms[i], out index, out rotation);
+            indexes.Add(index);
+            rotations.Add(rotation);
+        }
+        saves.roomIndexes = indexes;
+        saves.roomRotations = rotations;
+    }
+
+    public void SerialiseRoom(GameObject room, out int index, out Quaternion rotation)
+    {
+        RoomScript script = room.GetComponentInChildren<RoomScript>();
+        index = script.roomPrefab;
+        rotation = script.transform.rotation;
     }
 }

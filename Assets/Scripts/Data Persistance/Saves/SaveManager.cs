@@ -69,7 +69,6 @@ public class SaveManager : MonoBehaviour
     void OnApplicationQuit()
     {
         this.saveUsers = FindAllSaveUsers();
-        SaveSave();
     }
 
     //Find all the objects who need configs

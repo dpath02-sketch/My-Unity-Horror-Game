@@ -38,14 +38,16 @@ public class MainMenuScript : MonoBehaviour, IConfigs
 
     public void NewGame()
     {
-        //TODO Wipe data, save configs
+        // Wipe data, save configs
+        SaveManager.instance.NewSave();
+        SaveManager.instance.SaveSave();
         ConfigManager.instance.SaveConfigs();
         SceneManager.LoadScene("SampleScene");
     }
 
     public void LoadGame()
     {
-        //TODO save configs, data should be saved and loaded by other scene. no point loading now.
+        // Save configs, data should be saved and loaded by other scene. no point loading now.
         ConfigManager.instance.SaveConfigs();
         SceneManager.LoadScene("SampleScene");
     }

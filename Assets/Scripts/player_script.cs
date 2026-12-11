@@ -196,6 +196,7 @@ public class player_script : MonoBehaviour, IConfigs //TODO without 1s immunity 
         {
             who.velocity = new Vector3(0, jumpSpeed, 0);
         }
+        Debug.Log(InputSystem.actions.FindAction("Jump").IsPressed());
         float y = who.velocity.y;
         who.velocity = transform.right * InputSystem.actions.FindAction("Move").ReadValue<Vector2>().y * speed + transform.forward * -1 * InputSystem.actions.FindAction("Move").ReadValue<Vector2>().x * speed;
         who.velocity = new Vector3(who.velocity.x, y, who.velocity.z);
