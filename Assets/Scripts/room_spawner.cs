@@ -158,8 +158,11 @@ public class room_spawner : MonoBehaviour, ISaves
     {
         if(other.gameObject.tag == "is_player")
         {
+            if (other.GetComponent<player_script>().GetSafety().Count > 0)
+            {
+                SaveManager.instance.SaveSave();
+            }
             spawn_room();
-            SaveManager.instance.SaveSave();
             uIBehaviourScript.SetRoom(room_number);
         }
     }
@@ -174,6 +177,7 @@ public class room_spawner : MonoBehaviour, ISaves
         }
         else
         {
+            //transform.Rotate(new Vector3(0, 0, -180));
             InitRooms(rooms, true, room_number, saves.roomIndexes, saves.roomRotations);
         }
         uIBehaviourScript.SetRoom(room_number);
