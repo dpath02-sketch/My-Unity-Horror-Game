@@ -11,6 +11,8 @@ public class Saves
     public Vector3 playerPosition;
     public Quaternion centerRotation;
     public Quaternion playerRotation;
+    public float playerHunger;
+    public float playerStamina; // Yes I'm seriously making the player wait for stamina; imagine the speedruns (which would probably take advantage of the serveral other save scum mechanics the game has)
     public Saves()
     {
         room = 0;
@@ -19,6 +21,8 @@ public class Saves
         playerPosition = new Vector3(-6.6F, 1, 6.6F);
         centerRotation = new Quaternion(0.707106829F,0,0,-0.707106829F); // Stolen from editor
         playerRotation = new Quaternion(0,0,0,1); // Same here
+        playerHunger = 60;
+        playerStamina = 2;
     }
 
     public override string ToString()

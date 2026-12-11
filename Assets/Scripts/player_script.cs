@@ -290,12 +290,16 @@ public class player_script : MonoBehaviour, IConfigs, ISaves //TODO without 1s i
     {
         this.transform.position = saves.playerPosition;
         this.transform.rotation = saves.playerRotation;
+        this.hunger = saves.playerHunger;
+        this.energy = saves.playerStamina;
     }
 
     public void SaveSave(ref Saves saves)
     {
         saves.playerPosition = this.transform.position;
         saves.playerRotation = this.transform.rotation;
+        saves.playerHunger = this.hunger;
+        saves.playerStamina = this.energy;
     }
 
     public List<RoomScript> GetSafety()
