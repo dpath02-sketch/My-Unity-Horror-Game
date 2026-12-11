@@ -11,7 +11,7 @@ using UnityEngine.InputSystem;
 using System.Linq;
 using UnityEngine.Audio;
 
-public class player_script : MonoBehaviour, IConfigs //TODO without 1s immunity player sometimes dies on spawn.
+public class player_script : MonoBehaviour, IConfigs, ISaves //TODO without 1s immunity player sometimes dies on spawn.
 {
     public Rigidbody who;
     public Camera cam;
@@ -258,7 +258,7 @@ public class player_script : MonoBehaviour, IConfigs //TODO without 1s immunity 
 
     bool IsGrounded()
     {
-        return Physics.Raycast(transform.position, new Vector3(0, -1, 0), 1.1F);
+        return Physics.Raycast(transform.position, new Vector3(0, -1, 0), 0.1F);
     }
 
     public void Death()
@@ -284,6 +284,18 @@ public class player_script : MonoBehaviour, IConfigs //TODO without 1s immunity 
         configs.sprintToggle = this.sprintToggle;
         configs.volume = this.mainVolume;
         configs.volumeMusic = this.musicVolume;
+    }
+
+    public void LoadSave(Saves saves)
+    {
+        this.transform.position = saves.playerPosition;
+        this.transform.rotation = saves.playerRotation;
+    }
+
+    public void SaveSave(ref Saves saves)
+    {
+        saves.playerPosition = this.transform.position;
+        saves.playerRotation = this.transform.rotation;
     }
 
     public List<RoomScript> GetSafety()

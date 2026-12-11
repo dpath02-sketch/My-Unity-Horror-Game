@@ -167,7 +167,7 @@ public class room_spawner : MonoBehaviour, ISaves
     public void LoadSave(Saves saves)
     {
         this.room_number = saves.room;
-        uIBehaviourScript.SetRoom(room_number);
+        this.transform.rotation = saves.centerRotation;
         if (room_number == 0)
         {
             InitRooms(rooms);
@@ -176,6 +176,7 @@ public class room_spawner : MonoBehaviour, ISaves
         {
             InitRooms(rooms, true, room_number, saves.roomIndexes, saves.roomRotations);
         }
+        uIBehaviourScript.SetRoom(room_number);
     }
 
     public void SaveSave(ref Saves saves)
@@ -193,6 +194,7 @@ public class room_spawner : MonoBehaviour, ISaves
         }
         saves.roomIndexes = indexes;
         saves.roomRotations = rotations;
+        saves.centerRotation = transform.rotation;
     }
 
     public void SerialiseRoom(GameObject room, out int index, out Quaternion rotation)
