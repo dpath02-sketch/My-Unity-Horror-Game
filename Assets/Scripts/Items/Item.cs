@@ -7,10 +7,15 @@ public class Item : MonoBehaviour
     public List<RoomScript> safety = new List<RoomScript>();
     public float immunity = 1;
     public player_script player;
+    public int itemIndex = -1;
     // Start is called before the first frame update
     void Start()
     {
-        
+        if (itemIndex == -1)
+        {
+            Debug.LogWarning("You forgot,\nI'm pretty pre-emtive");
+            Debug.Break();
+        }
     }
 
     // Update is called once per frame

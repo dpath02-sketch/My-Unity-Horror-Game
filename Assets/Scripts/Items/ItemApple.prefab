@@ -149,3 +149,4 @@ MonoBehaviour:
   safety: []
   immunity: 1
   player: {fileID: 0}
+  itemIndex: 2

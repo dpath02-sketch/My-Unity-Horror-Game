@@ -13,6 +13,11 @@ public class Saves
     public Quaternion playerRotation;
     public float playerHunger;
     public float playerStamina; // Yes I'm seriously making the player wait for stamina; imagine the speedruns (which would probably take advantage of the serveral other save scum mechanics the game has)
+    public List<int> itemIndexes;
+    public List<Vector3> itemPositions;
+    public List<Quaternion> itemRotations;
+    public List<bool> itemHeld;
+    //TODO public List<???> itemOther; other item data
     public Saves()
     {
         room = 0;
@@ -23,6 +28,10 @@ public class Saves
         playerRotation = new Quaternion(0,0,0,1); // Same here
         playerHunger = 60;
         playerStamina = 2;
+        itemIndexes = new();
+        itemPositions = new();
+        itemRotations = new();
+        itemHeld = new();
     }
 
     public override string ToString()

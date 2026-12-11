@@ -1154,6 +1154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b799c3af6b5196d4c833b236ea887147, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  roomPrefab: 0
 --- !u!65 &783336519
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1735,6 +1736,54 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2, y: 0.5, z: 2}
   m_Center: {x: 7, y: 0, z: 1}
+--- !u!1 &1082549863
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1082549865}
+  - component: {fileID: 1082549864}
+  m_Layer: 0
+  m_Name: LordOfItems
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1082549864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082549863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fbde0e04c967b0418b3827da157fa10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  items:
+  - {fileID: 1440831716179843602, guid: 1fb4ea4c829436a41ab008ddbaff742e, type: 3}
+  - {fileID: 1440831716179843602, guid: 229e6c270d8bb534c898f116c25b3060, type: 3}
+  - {fileID: 1440831716179843602, guid: eff7157cb4ef196418c0ece9ba7571dd, type: 3}
+--- !u!4 &1082549865
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082549863}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1315114580
 GameObject:
   m_ObjectHideFlags: 0
@@ -2627,3 +2676,4 @@ SceneRoots:
   - {fileID: 728304186}
   - {fileID: 944530460}
   - {fileID: 969056443}
+  - {fileID: 1082549865}

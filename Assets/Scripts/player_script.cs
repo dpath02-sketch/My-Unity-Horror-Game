@@ -116,10 +116,10 @@ public class player_script : MonoBehaviour, IConfigs, ISaves //TODO without 1s i
 
     void LateUpdate()
     {
-        if (voidImmunity <= 0)
+        if (safety.Count == 0)
         {
             Debug.Log("Oh dear..."); //TODO probably should do smthn else like send to last "safe" spot. that's probably post save stuff
-            if (safety.Count == 0)
+            if (voidImmunity <= 0)
             {
                 Alive = false;
             }
@@ -146,39 +146,40 @@ public class player_script : MonoBehaviour, IConfigs, ISaves //TODO without 1s i
                 RaycastHit hit = hits[hitIndex];
                 if (hit.collider.tag == "is_item")
                 {
-                    if (item != null)
+                    if (GetItem() != null)
                     {
-                        Debug.Log("Droping item");
+                        Debug.Log("Droping item"); //TODO remove log? if the console is clogged
                         DropItem(ref item);
                     }
                     // Set Item to it's script
-                    item = hit.collider.GetComponent<Item>();
+                    SetItem(hit.collider.GetComponent<Item>());
                     // Don't want it bugging physics while it's in us
                     hit.collider.enabled = false;
-                    item.player = this; // Item might need ref to player script
+                    GetItem().player = this; // Item might need ref to player script
                 }
             }
         }
-        if (InputSystem.actions.FindAction("ItemUse").WasPressedThisFrame() && item != null)
+        if (InputSystem.actions.FindAction("ItemUse").WasPressedThisFrame() && GetItem() != null)
         {
-            item.Use();
+            GetItem().Use();
         }
         // If you have an item hold it
-        if (item != null)
+        if (GetItem() != null)
         {
-            item.transform.position = hand.position;
-            item.transform.rotation = hand.rotation;
-            item.transform.localScale = hand.localScale;
+            GetItem().transform.position = hand.position;
+            GetItem().transform.rotation = hand.rotation;
+            GetItem().transform.localScale = hand.localScale;
         }
     }
 
-    private void DropItem(ref Item item)
+    public void DropItem(ref Item item)
     {
         if (item != null)
         {
             //TODO better drop mechanic; look at other games
             item.transform.position = transform.position + transform.right * 1 + transform.up * 1;
             item.transform.localScale = new Vector3(1, 1, 1);
+            item.transform.parent = null;
             Item itemScript = item.GetComponent<Item>();
             itemScript.safety = new List<RoomScript>();
             itemScript.immunity = 1;
