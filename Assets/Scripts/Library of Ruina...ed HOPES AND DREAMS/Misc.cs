@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -5,7 +6,7 @@ using UnityEngine;
 
 public class Misc
 {
-    public int RaycastFilterAndReturnFirstIndex(RaycastHit[] hits) // Call me Elon Musk with these names >:)
+    public int RaycastFilterAndReturnFirstIndex(RaycastHit[] hits) // Call me Elon Musk with these names >:); P.S. Nope apparently there are longer built-in function names
     {
         float hitDist = float.PositiveInfinity;
         int hitIndex = -1;

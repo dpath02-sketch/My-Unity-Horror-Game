@@ -259,7 +259,7 @@ public class player_script : MonoBehaviour, IConfigs, ISaves //TODO without 1s i
 
     bool IsGrounded()
     {
-        return Physics.Raycast(transform.position, new Vector3(0, -1, 0), 0.1F);
+        return Physics.Raycast(transform.position + new Vector3(0, 0.1F, 0), new Vector3(0, -0.2F, 0), 0.2F);
     }
 
     public void Death()
@@ -274,6 +274,7 @@ public class player_script : MonoBehaviour, IConfigs, ISaves //TODO without 1s i
         this.cam.fieldOfView = configs.fovConfig / this.cam.aspect; // FOV is vertical, div horizontal by width/height or mul by height/width
         this.sprintToggle = configs.sprintToggle;
         this.mainVolume = configs.volume;
+        this.musicVolume = configs.volumeMusic;
         main.SetFloat("main", Mathf.Log10(mainVolume / 100) * 100 / 3); // Not entirely sure how but it works
         main.SetFloat("music", Mathf.Log10(musicVolume / 100) * 100 / 3);
     }

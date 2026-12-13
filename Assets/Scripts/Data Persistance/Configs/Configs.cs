@@ -11,7 +11,7 @@ public class Configs
     public float volume;
     public float volumeMusic;
 
-    public Configs()
+    public Configs() //TODO music value keeps reseting. check and fix pls
     {
         this.turnRateConfig = 53;
         this.fovConfig = 90; // would've done 120 but most people consider that too high so i did the middle of the slider (low as 60)

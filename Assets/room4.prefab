@@ -173,3 +173,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b799c3af6b5196d4c833b236ea887147, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  room: {fileID: 5982367809594639903}
+  roomPrefab: 0
+  fromSave: 0

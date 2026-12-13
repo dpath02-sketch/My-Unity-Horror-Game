@@ -30,9 +30,9 @@ public class LordOfItems : MonoBehaviour, ISaves
         
     }
 
-    public void LoadSave(Saves saves) //TODO eepy but game is die so yeah write devlog 1st then bewear of unity freeze
+    public void LoadSave(Saves saves)
     {
-        for (int i = 0; i < saves.itemIndexes.Count; i += 0)
+        for (int i = 0; i < saves.itemIndexes.Count; i += 1)
         {
             GameObject item = Instantiate(items[saves.itemIndexes[i]], saves.itemPositions[i], saves.itemRotations[i]);
             if (saves.itemHeld[i])

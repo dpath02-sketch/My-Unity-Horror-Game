@@ -38,7 +38,7 @@ public class ConfigManager : MonoBehaviour
             NewConfigs();
         }
         //send configs to objects to load
-        foreach (IConfigs configUser in  configUsers)
+        foreach (IConfigs configUser in configUsers)
         {
             configUser.LoadConfigs(configs);
         }
@@ -54,10 +54,10 @@ public class ConfigManager : MonoBehaviour
         }
         Debug.Log("Saved:\n" + configs.ToString());
         //save to file
-        configHandler.Save(configs);
+        configHandler.Save(configs); //TODO ebadance too (why am I writting like this?)
     }
 
-    //When to load / save
+    // When to load / save
     void Start()
     {
         //TODO before shipping swap "Application.persistantDataPath" w. "Path.Combine(Application.dataPath, "PersistantData", "Configs")" so configs are stored in game directory, not where-ever the hell unity decides

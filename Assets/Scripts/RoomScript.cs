@@ -1,19 +1,29 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class RoomScript : MonoBehaviour
 {
     //TODO could be useful
-    // public GameObject room;
+    public GameObject room;
     // public string roomType;
     public int roomPrefab;
+    public bool fromSave = false;
     private List<Item> itemRefs = new List<Item>();
     private player_script playerRef = null;
-    // Start is called before the first frame update
-    void Start()
+    // Awake is called before Start, so I can make sure the object get's destroyed before it spawns items
+    void Awake()
     {
-        
+        if (fromSave)
+        {
+            List<ItemSpawner> spawners = room.GetComponentsInChildren<ItemSpawner>().ToList();
+            for (int i = 0; i < spawners.Count; i += 1)
+            {
+                Destroy(spawners[i].gameObject);
+            }
+        }
     }
 
     // Update is called once per frame
@@ -60,15 +70,12 @@ public class RoomScript : MonoBehaviour
 
     void OnDestroy()
     {
-        if (itemRefs.Count > 0)
+        for (int i = 0; i < itemRefs.Count; i += 1)
         {
-            for (int i = 0; i < itemRefs.Count; i += 1)
+            Item item = itemRefs[i];
+            if (item.GetComponent<Collider>().enabled == true) // Potential edge case
             {
-                Item item = itemRefs[i];
-                if (item.GetComponent<Collider>().enabled == true) // Potential edge case
-                {
-                    item.safety.Remove(this);
-                }
+                item.safety.Remove(this);
             }
         }
         if (playerRef != null)

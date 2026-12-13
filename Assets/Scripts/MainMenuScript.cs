@@ -48,7 +48,7 @@ public class MainMenuScript : MonoBehaviour, IConfigs
     public void LoadGame()
     {
         // Save configs, data should be saved and loaded by other scene. no point loading now.
-        ConfigManager.instance.SaveConfigs();
+        ConfigManager.instance.SaveConfigs(); //TODO ebidance 4 fweeza
         SceneManager.LoadScene("SampleScene");
     }
 
@@ -141,6 +141,8 @@ public class MainMenuScript : MonoBehaviour, IConfigs
         sprintToggle.isOn = configs.sprintToggle;
         volumeSlider.value = configs.volume;
         VolumeUpdate();
+        musicSlider.value = configs.volumeMusic;
+        MusicUpdate();
     }
 
     public void SaveConfigs(ref Configs configs)
@@ -149,5 +151,6 @@ public class MainMenuScript : MonoBehaviour, IConfigs
         configs.fovConfig = fovSlider.value;
         configs.sprintToggle = sprintToggle.isOn;
         configs.volume = volumeSlider.value;
+        configs.volumeMusic = musicSlider.value;
     }
 }

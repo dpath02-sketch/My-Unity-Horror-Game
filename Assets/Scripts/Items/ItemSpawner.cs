@@ -10,14 +10,19 @@ public class ItemSpawner : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        GameObject prefab = rNG.WeightedChoice<GameObject>(items, weights);
-        GameObject item = Instantiate(prefab, transform.position, transform.rotation);
-        Destroy(gameObject);
+        SpawnItem();
     }
 
     // Update is called once per frame
     void Update()
     {
         
+    }
+
+    void SpawnItem()
+    {
+        GameObject prefab = rNG.WeightedChoice<GameObject>(items, weights);
+        GameObject item = Instantiate(prefab, transform.position, transform.rotation);
+        Destroy(gameObject);
     }
 }

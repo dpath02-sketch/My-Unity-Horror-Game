@@ -24,14 +24,14 @@ public class Saves
         roomIndexes = new() {0, 0, 0};
         roomRotations = null; //TODO f###ing quaternions
         playerPosition = new Vector3(-6.6F, 1, 6.6F);
-        centerRotation = new Quaternion(0.707106829F,0,0,-0.707106829F); // Stolen from editor
+        centerRotation = new Quaternion(0.707106829F, 0, 0, -0.707106829F); // Stolen from editor
         playerRotation = new Quaternion(0,0,0,1); // Same here
-        playerHunger = 60;
-        playerStamina = 2;
-        itemIndexes = new();
-        itemPositions = new();
-        itemRotations = new();
-        itemHeld = new();
+        playerHunger = 45;
+        playerStamina = 0;
+        itemIndexes = new() {2}; // Apparently comments disapear now so I have the make the joke again... From Now On... meh
+        itemPositions = new() {new Vector3(1, 2, 0)};
+        itemRotations = new() {new Quaternion(0, 0, 0, 1)};
+        itemHeld = new() {false};
     }
 
     public override string ToString()

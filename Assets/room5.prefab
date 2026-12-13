@@ -4950,7 +4950,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2873937366995122987}
   - component: {fileID: 6025555733837969933}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5100,7 +5100,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b799c3af6b5196d4c833b236ea887147, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  room: {fileID: 2402660689940969429}
   roomPrefab: 0
+  fromSave: 0
 --- !u!1 &6152800226055185581
 GameObject:
   m_ObjectHideFlags: 0

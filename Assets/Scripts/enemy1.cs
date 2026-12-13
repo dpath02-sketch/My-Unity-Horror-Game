@@ -82,11 +82,11 @@ public class enemy1 : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag == "is_player")
+        if (other.tag == "is_player")
         {
             //TODO finish model
             // Raycast to see if player is hidden
-            RaycastHit[] hits = Physics.RaycastAll(transform.position, other.transform.position - transform.position, 7.2F);
+            RaycastHit[] hits = Physics.RaycastAll(transform.position, other.transform.position - transform.position, 7.3F);
             int hitIndex = misc.RaycastFilterAndReturnFirstIndex(hits);
             if (hitIndex != -1)
             {
@@ -99,7 +99,7 @@ public class enemy1 : MonoBehaviour
                 }
             }
         }
-        else if (other.gameObject.tag == "is_light")
+        else if (other.tag == "is_light")
         {
             Destroy(other.gameObject);
         }
