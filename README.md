@@ -32,6 +32,7 @@ To play the game just download the zip file, extract it, and run "My Project.exe
 	<li>Enemy Navmesh agent doesn't register as on the navmesh; Currently dissabled</li>
 	<li><s>Several bugs that will never see the light of itch.io and will only be kept record in the Hackclub Terra devlogs</s></li>
 	<li>Not exactly a bug but loading the game still has it's flaws such as spawning in an enemy the moment you spawn in and items not being held by the player on spawn? First one can probably be fixed by saving AFTER the next room properly spawns in, not before. Will have to deal with save scum to avoid the enemy though</li>
+	<li>Volume bars don't seem to have as much of an effect as they should (can't mute)</i>
 </ul>
 <h2>Credits</h2>
 <ul>

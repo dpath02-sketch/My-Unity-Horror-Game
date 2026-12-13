@@ -259,7 +259,7 @@ public class player_script : MonoBehaviour, IConfigs, ISaves //TODO without 1s i
 
     bool IsGrounded()
     {
-        return Physics.Raycast(transform.position + new Vector3(0, 0.1F, 0), new Vector3(0, -0.2F, 0), 0.2F);
+        return Physics.Raycast(transform.position + new Vector3(0, -0.8F, 0), new Vector3(0, -0.2F, 0), 0.2F);
     }
 
     public void Death()

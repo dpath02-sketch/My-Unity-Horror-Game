@@ -409,7 +409,7 @@ AudioSource:
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 256
+  Priority: 129
   DopplerLevel: 0
   MinDistance: 1
   MaxDistance: 500
@@ -1097,7 +1097,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b799c3af6b5196d4c833b236ea887147, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  room: {fileID: 0}
   roomPrefab: 0
+  fromSave: 0
 --- !u!65 &783336519
 BoxCollider:
   m_ObjectHideFlags: 0
