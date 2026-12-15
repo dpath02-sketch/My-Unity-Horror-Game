@@ -31,7 +31,6 @@ public class enemy1 : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         surface.BuildNavMesh();
         agent.SetDestination(targets[0]);
-        Debug.Break();
     }
 
     // Update is called once per frame
@@ -68,14 +67,14 @@ public class enemy1 : MonoBehaviour
                 }
                 else if (agent.remainingDistance < 2)
                 {
+                    agent.SetDestination(targets[1]);
                     targets.RemoveAt(0);
-                    agent.SetDestination(targets[0]);
                 }
             }
         }
         else
         {
-            wait -= Time.deltaTime;
+            wait -= Time.deltaTime; //TODO not sure if or when this is gonna be a problem but Debug.Break doesn't seem to pause deltaTime
         }
         //TODO At least it works but charging at bro would be kool
         // Stomp Sound. Credits to the Bass drum sound from scratch
