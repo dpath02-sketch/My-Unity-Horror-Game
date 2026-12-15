@@ -104,4 +104,29 @@ public class enemy1 : MonoBehaviour
             Destroy(other.gameObject);
         }
     }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.tag == "is_player")
+        {
+            //TODO finish model
+            // Raycast to see if player is hidden
+            RaycastHit[] hits = Physics.RaycastAll(transform.position, other.transform.position - transform.position, 7.3F);
+            int hitIndex = misc.RaycastFilterAndReturnFirstIndex(hits);
+            if (hitIndex != -1)
+            {
+                RaycastHit hit = hits[hitIndex];
+                if (hit.collider.tag == "is_player")
+                {
+                    KnightGetAsgored.constraints = RigidbodyConstraints.None;
+                    KnightGetAsgored.AddForceAtPosition(new Vector3(MathF.Cos(MathF.PI * transform.rotation.y / 180) * 10, 0, MathF.Sin(MathF.PI * transform.rotation.y / 180) * 10), transform.position);
+                    other.gameObject.GetComponent<player_script>().Death();
+                }
+            }
+        }
+        else if (other.tag == "is_light")
+        {
+            Destroy(other.gameObject);
+        }
+    }
 }

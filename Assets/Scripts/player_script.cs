@@ -155,6 +155,8 @@ public class player_script : MonoBehaviour, IConfigs, ISaves //TODO without 1s i
                     SetItem(hit.collider.GetComponent<Item>());
                     // Don't want it bugging physics while it's in us
                     hit.collider.enabled = false;
+                    // Also no shadow
+                    hit.collider.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                     GetItem().player = this; // Item might need ref to player script
                 }
             }
@@ -184,6 +186,7 @@ public class player_script : MonoBehaviour, IConfigs, ISaves //TODO without 1s i
             itemScript.safety = new List<RoomScript>();
             itemScript.immunity = 1;
             item.GetComponent<Collider>().enabled = true;
+            item.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
             Rigidbody itemRigidbody = item.GetComponent<Rigidbody>();
             if (itemRigidbody != null)
             {
