@@ -6,7 +6,7 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System.Linq;
 
-public class UIBehaviourScript : MonoBehaviour
+public class UIBehaviourScript : MonoBehaviour, IConfigs
 {
     public Image Exit;
     public TextMeshProUGUI ExitText;
@@ -16,6 +16,7 @@ public class UIBehaviourScript : MonoBehaviour
     bool Escaped = false;
     private List<float> deltas = new List<float>();
     private List<float> times = new List<float>();
+    private bool showFPS = true;
     // Start is called before the first frame update
     void Start()
     {
@@ -83,5 +84,23 @@ public class UIBehaviourScript : MonoBehaviour
     public void SetRoom(int value)
     {
         roomCounter.text = (value - 3).ToString();
+    }
+
+    public void LoadConfigs(Configs configs)
+    {
+        this.showFPS = configs.showFPS;
+        if (showFPS)
+        {
+            fPSCounter.color = new Color(0.9F, 0.9F, 0.675F, 1);
+        }
+        else
+        {
+            fPSCounter.color = new Color(0, 0, 0, 0);
+        }
+    }
+
+    public void SaveConfigs(ref Configs configs)
+    {
+        configs.showFPS = this.showFPS;
     }
 }

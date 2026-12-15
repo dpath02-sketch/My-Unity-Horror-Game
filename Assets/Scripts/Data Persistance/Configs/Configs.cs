@@ -10,6 +10,8 @@ public class Configs
     public bool sprintToggle;
     public float volume;
     public float volumeMusic;
+    public bool showFPS;
+    public bool deaf;
 
     public Configs() //TODO music value keeps reseting. check and fix pls
     {
@@ -18,6 +20,9 @@ public class Configs
         this.sprintToggle = true;
         this.volume = 100;
         this.volumeMusic = 100; // again, would've done 50 but it's standard to do all 100
+        this.showFPS = false;
+        this.deaf = false;
+        
     }
 
     public override string ToString()

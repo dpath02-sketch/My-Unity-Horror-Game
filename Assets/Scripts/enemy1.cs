@@ -24,7 +24,7 @@ public class enemy1 : MonoBehaviour
     public List<Vector3> targets;
     public AudioSource Stomp;
     // Start is called before the first frame update
-    void Start()
+    void Start() //TODO deaf mode cause no hear = bad. rare but also I'm playing on mute so it'd help me :sob:
     {
         KnightGetAsgored = GameObject.Find("player").GetComponent<Rigidbody>();
         Stomp.Play();
