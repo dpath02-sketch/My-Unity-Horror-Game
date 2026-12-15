@@ -18,6 +18,8 @@ public class MainMenuScript : MonoBehaviour, IConfigs
     public TextMeshProUGUI volumeText;
     public Slider musicSlider;
     public TextMeshProUGUI musicText;
+    public Toggle showFPS;
+    public Toggle deaf;
     public List<Image> settingsImages;
     public List<TextMeshProUGUI> settingsTexts;
     public List<Slider> settingsSliders;
@@ -143,6 +145,8 @@ public class MainMenuScript : MonoBehaviour, IConfigs
         VolumeUpdate();
         musicSlider.value = configs.volumeMusic;
         MusicUpdate();
+        showFPS.isOn = configs.showFPS;
+        deaf.isOn = configs.deaf;
     }
 
     public void SaveConfigs(ref Configs configs)
@@ -152,5 +156,7 @@ public class MainMenuScript : MonoBehaviour, IConfigs
         configs.sprintToggle = sprintToggle.isOn;
         configs.volume = volumeSlider.value;
         configs.volumeMusic = musicSlider.value;
+        configs.showFPS = showFPS.isOn;
+        configs.deaf = deaf.isOn;
     }
 }
