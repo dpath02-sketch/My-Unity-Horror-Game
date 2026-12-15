@@ -19,6 +19,7 @@ public class UIBehaviourScript : MonoBehaviour
         Exit.color = new Color(0, 0, 0, 0);
         ExitText.color = new Color(0, 0, 0, 0);
         ExitButton.interactable = false;
+        roomCounter.color = new Color(0, 0, 0, 0);
     }
 
     // Update is called once per frame
@@ -39,6 +40,7 @@ public class UIBehaviourScript : MonoBehaviour
                 Exit.color = new Color(0.9F, 0.9F, 0.675F, 1);
                 ExitText.color = new Color(0.9F, 0.9F, 0.675F, 1);
                 ExitButton.interactable = true;
+                roomCounter.color = new Color(0.9F, 0.9F, 0.675F, 1);
                 Cursor.lockState = CursorLockMode.None;
             }
             else
@@ -46,6 +48,7 @@ public class UIBehaviourScript : MonoBehaviour
                 Exit.color = new Color(0, 0, 0, 0);
                 ExitText.color = new Color(0, 0, 0, 0);
                 ExitButton.interactable = false;
+                roomCounter.color = new Color(0, 0, 0, 0);
                 Cursor.lockState = CursorLockMode.Locked;
             }
         }
