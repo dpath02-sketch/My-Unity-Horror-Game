@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using System.Linq;
 
 public class UIBehaviourScript : MonoBehaviour
 {
@@ -11,7 +12,10 @@ public class UIBehaviourScript : MonoBehaviour
     public TextMeshProUGUI ExitText;
     public Button ExitButton;
     public TextMeshProUGUI roomCounter;
+    public TextMeshProUGUI fPSCounter;
     bool Escaped = false;
+    private List<float> deltas = new List<float>();
+    private List<float> times = new List<float>();
     // Start is called before the first frame update
     void Start()
     {
@@ -52,7 +56,23 @@ public class UIBehaviourScript : MonoBehaviour
                 Cursor.lockState = CursorLockMode.Locked;
             }
         }
-        
+        fPSCounter.text = "FPS: " + FPSCalculator().ToString();
+    }
+
+    private int FPSCalculator()
+    {
+        deltas.Add(Time.deltaTime);
+        times.Add(Time.time);
+        for (int i = 0; i < deltas.Count; i += 1)
+        {
+            if (times[i] < Time.time - 1)
+            {
+                deltas.RemoveAt(i);
+                times.RemoveAt(i);
+                i -= 1; // Cause the next one will still be at the same index
+            }
+        }
+        return Mathf.CeilToInt(1 / deltas.Average());
     }
     public void Quit()
     {

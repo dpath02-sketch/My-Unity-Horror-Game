@@ -32,6 +32,7 @@ public class enemy1 : MonoBehaviour
         //agent = GetComponent<NavMeshAgent>();
         ////surface.BuildNavMesh();
         //agent.SetDestination(targets[0]);
+        Debug.Break();
     }
 
     // Update is called once per frame
