@@ -61,7 +61,7 @@ public class room_spawner : MonoBehaviour, ISaves
             room = rooms[roomIndex];
             Debug.Log("Safe; " + room_number.ToString());
         }
-        else if (room_number < 39)
+        else if (room_number < 12) //TODO Previous + 36 but keeping it low for Terra testing
         {
             List<int> weights = new() {9, 2, 2, 2, 1, 2};
             roomIndex = rNG.WeightedChoiceIndex<GameObject>(rooms, weights);
@@ -70,7 +70,8 @@ public class room_spawner : MonoBehaviour, ISaves
         }
         else if (room_number < int.MaxValue)
         {
-            List<int> weights = new() {6, 2, 2, 2, 4, 2}; // Yeah I could simplify the weights but I like keeping the raw numbers for the sake of keeping records
+            //TODO Original weights, below is exaggerated for Terra, {6, 2, 2, 2, 4, 2}, though with a new unique room it goes to {6 + x / 2, ..., x}
+            List<int> weights = new() {3, 4, 4, 4, 8, 4}; // Yeah I could simplify the weights but I like keeping the raw numbers for the sake of keeping records
             roomIndex = rNG.WeightedChoiceIndex<GameObject>(rooms, weights);
             room = rooms[roomIndex];
             Debug.Log("Heavy; " + room_number.ToString());
@@ -80,30 +81,30 @@ public class room_spawner : MonoBehaviour, ISaves
         {
             
         }
-        else if (room_number < 39)
+        else if (room_number < 12) //TODO Same as previous (aka Heavy)
         {
             if (UnityEngine.Random.Range(0, 10) == 0)
             {
                 enemy1 enemy;
                 if (transform.eulerAngles.y == 180)
                 {
-                    enemy = Instantiate(enemies[0], new Vector3(-1, 0.5F, -7.2F), Quaternion.Euler(new Vector3(0, 180, 0))).GetComponent<enemy1>();
-                    enemy.targets = new() {new Vector3(-7.2F, 0.5F, 0), new Vector3(0, 0.5F, 7.2F), new Vector3(7.2F, 0.5F, 0), new Vector3(0, 0.5F, -7.2F)};
+                    enemy = Instantiate(enemies[0], new Vector3(-1, 0.5F, -7.2F), Quaternion.Euler(new Vector3(0, 270, 0))).GetComponent<enemy1>();
+                    enemy.targets = new() {new Vector3(-7.2F, 0.5F, 0), new Vector3(0, 0.5F, 7.2F), new Vector3(7.2F, 0.5F, 0)};
                 }
                 else if (transform.eulerAngles.y == 270)
                 {
-                    enemy = Instantiate(enemies[0], new Vector3(-7.2F, 0.5F, 1), Quaternion.Euler(new Vector3(0, 270, 0))).GetComponent<enemy1>();
-                    enemy.targets = new() {new Vector3(0, 0.5F, 7.2F), new Vector3(7.2F, 0.5F, 0), new Vector3(0, 0.5F, -7.2F), new Vector3(-7.2F, 0.5F, 0)};
+                    enemy = Instantiate(enemies[0], new Vector3(-7.2F, 0.5F, 1), Quaternion.Euler(new Vector3(0, 0, 0))).GetComponent<enemy1>();
+                    enemy.targets = new() {new Vector3(0, 0.5F, 7.2F), new Vector3(7.2F, 0.5F, 0), new Vector3(0, 0.5F, -7.2F)};
                 }
                 else if (transform.eulerAngles.y == 0)
                 {
-                    enemy = Instantiate(enemies[0], new Vector3(1, 0.5F, 7.2F), Quaternion.Euler(new Vector3(0, 0, 0))).GetComponent<enemy1>();
-                    enemy.targets = new() {new Vector3(7.2F, 0.5F, 0), new Vector3(0, 0.5F, -7.2F), new Vector3(-7.2F, 0.5F, 0), new Vector3(0, 0.5F, 7.2F)};
+                    enemy = Instantiate(enemies[0], new Vector3(1, 0.5F, 7.2F), Quaternion.Euler(new Vector3(0, 90, 0))).GetComponent<enemy1>();
+                    enemy.targets = new() {new Vector3(7.2F, 0.5F, 0), new Vector3(0, 0.5F, -7.2F), new Vector3(-7.2F, 0.5F, 0)};
                 }
                 else if (transform.eulerAngles.y == 90)
                 {
-                    enemy = Instantiate(enemies[0], new Vector3(7.2F, 0.5F, -1), Quaternion.Euler(new Vector3(0, 90, 0))).GetComponent<enemy1>();
-                    enemy.targets = new() {new Vector3(0, 0.5F, -7.2F), new Vector3(-7.2F, 0.5F, 0), new Vector3(0, 0.5F, 7.2F), new Vector3(7.2F, 0.5F, 0)};
+                    enemy = Instantiate(enemies[0], new Vector3(7.2F, 0.5F, -1), Quaternion.Euler(new Vector3(0, 280, 0))).GetComponent<enemy1>();
+                    enemy.targets = new() {new Vector3(0, 0.5F, -7.2F), new Vector3(-7.2F, 0.5F, 0), new Vector3(0, 0.5F, 7.2F)};
                 }
                 else
                 {
@@ -115,28 +116,28 @@ public class room_spawner : MonoBehaviour, ISaves
         }
         else if (room_number < int.MaxValue)
         {
-            if (UnityEngine.Random.Range(0, 5) == 0)
+            if (UnityEngine.Random.Range(0, 5) <= 1) // Again Terra, exaggeration etc. etc. just remember it's 1/5, not... whatever that is
             {
                 enemy1 enemy;
                 if (transform.eulerAngles.y == 180)
                 {
-                    enemy = Instantiate(enemies[0], new Vector3(-1, 0.5F, -7.2F), Quaternion.Euler(new Vector3(0, 180, 0))).GetComponent<enemy1>();
-                    enemy.targets = new() {new Vector3(-7.2F, 0.5F, 0), new Vector3(0, 0.5F, 7.2F), new Vector3(7.2F, 0.5F, 0), new Vector3(0, 0.5F, -7.2F)};
+                    enemy = Instantiate(enemies[0], new Vector3(-1, 0.5F, -7.2F), Quaternion.Euler(new Vector3(0, 270, 0))).GetComponent<enemy1>();
+                    enemy.targets = new() {new Vector3(-7.2F, 0.5F, 0), new Vector3(0, 0.5F, 7.2F), new Vector3(7.2F, 0.5F, 0)};
                 }
                 else if (transform.eulerAngles.y == 270)
                 {
-                    enemy = Instantiate(enemies[0], new Vector3(-7.2F, 0.5F, 1), Quaternion.Euler(new Vector3(0, 270, 0))).GetComponent<enemy1>();
-                    enemy.targets = new() {new Vector3(0, 0.5F, 7.2F), new Vector3(7.2F, 0.5F, 0), new Vector3(0, 0.5F, -7.2F), new Vector3(-7.2F, 0.5F, 0)};
+                    enemy = Instantiate(enemies[0], new Vector3(-7.2F, 0.5F, 1), Quaternion.Euler(new Vector3(0, 0, 0))).GetComponent<enemy1>();
+                    enemy.targets = new() {new Vector3(0, 0.5F, 7.2F), new Vector3(7.2F, 0.5F, 0), new Vector3(0, 0.5F, -7.2F)};
                 }
                 else if (transform.eulerAngles.y == 0)
                 {
-                    enemy = Instantiate(enemies[0], new Vector3(1, 0.5F, 7.2F), Quaternion.Euler(new Vector3(0, 0, 0))).GetComponent<enemy1>();
-                    enemy.targets = new() {new Vector3(7.2F, 0.5F, 0), new Vector3(0, 0.5F, -7.2F), new Vector3(-7.2F, 0.5F, 0), new Vector3(0, 0.5F, 7.2F)};
+                    enemy = Instantiate(enemies[0], new Vector3(1, 0.5F, 7.2F), Quaternion.Euler(new Vector3(0, 90, 0))).GetComponent<enemy1>();
+                    enemy.targets = new() {new Vector3(7.2F, 0.5F, 0), new Vector3(0, 0.5F, -7.2F), new Vector3(-7.2F, 0.5F, 0)};
                 }
                 else if (transform.eulerAngles.y == 90)
                 {
-                    enemy = Instantiate(enemies[0], new Vector3(7.2F, 0.5F, -1), Quaternion.Euler(new Vector3(0, 90, 0))).GetComponent<enemy1>();
-                    enemy.targets = new() {new Vector3(0, 0.5F, -7.2F), new Vector3(-7.2F, 0.5F, 0), new Vector3(0, 0.5F, 7.2F), new Vector3(7.2F, 0.5F, 0)};
+                    enemy = Instantiate(enemies[0], new Vector3(7.2F, 0.5F, -1), Quaternion.Euler(new Vector3(0, 180, 0))).GetComponent<enemy1>();
+                    enemy.targets = new() {new Vector3(0, 0.5F, -7.2F), new Vector3(-7.2F, 0.5F, 0), new Vector3(0, 0.5F, 7.2F)};
                 }
                 else
                 {

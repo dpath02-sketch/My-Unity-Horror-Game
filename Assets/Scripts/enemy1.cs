@@ -28,45 +28,50 @@ public class enemy1 : MonoBehaviour
     {
         KnightGetAsgored = GameObject.Find("player").GetComponent<Rigidbody>();
         Stomp.Play();
-        //TODO more navmesh stuff
-        //agent = GetComponent<NavMeshAgent>();
-        ////surface.BuildNavMesh();
-        //agent.SetDestination(targets[0]);
+        agent = GetComponent<NavMeshAgent>();
+        surface.BuildNavMesh();
+        agent.SetDestination(targets[0]);
         Debug.Break();
     }
 
     // Update is called once per frame
-    void Update() //TODO enemy don't be on mesh??? try setting y = 0. if so pain :( ( It didnt' work :( )
+    void Update() // NavMesh note: leave the V-displacement as is. "too far" apparently means out of the 2 d.p range
     {
         if (wait <= 0)
         {
-            if (rotations == 4)
+            // Justin Case
+            if (agent.isOnNavMesh == false)
             {
-                Destroy(gameObject);
+                if (rotations == 4)
+                {
+                    Destroy(gameObject);
+                }
+                transform.Translate(new Vector3(0, 0, Time.deltaTime * 16));
+                if (MathF.Abs(transform.position.x) > 7.2F || MathF.Abs(transform.position.z) > 7.2F)
+                {
+                    transform.position = new Vector3(transform.position.x / MathF.Abs(transform.position.x) * 7.2F, transform.position.y, transform.position.z / MathF.Abs(transform.position.z) * 7.2F);
+                    transform.Rotate(new Vector3(0, 1, 0), 90F);
+                    rotations += 1;
+                }
+                RaycastHit[] rHits = Physics.RaycastAll(transform.position, new Vector3(0, -1, 0), 4);
+                int index = misc.RaycastFilterAndReturnFirstIndex(rHits);
+                if (index != -1)
+                {
+                    transform.position -= new Vector3(0, rHits[index].distance - 1, 0);
+                }
             }
-            transform.Translate(new Vector3(Time.deltaTime * 16, 0, 0));
-            if (MathF.Abs(transform.position.x) > 7.2F || MathF.Abs(transform.position.z) > 7.2F)
+            else
             {
-                transform.position = new Vector3(transform.position.x / MathF.Abs(transform.position.x) * 7.2F, transform.position.y, transform.position.z / MathF.Abs(transform.position.z) * 7.2F);
-                transform.Rotate(new Vector3(0, 1, 0), 90F);
-                rotations += 1;
+                if (targets.Count <= 0)
+                {
+                    Destroy(gameObject);
+                }
+                else if (agent.remainingDistance < 2)
+                {
+                    targets.RemoveAt(0);
+                    agent.SetDestination(targets[0]);
+                }
             }
-            RaycastHit[] rHits = Physics.RaycastAll(transform.position, new Vector3(0, -1, 0), 4);
-            int index = misc.RaycastFilterAndReturnFirstIndex(rHits);
-            if (index != -1)
-            {
-                transform.position -= new Vector3(0, rHits[index].distance - 1, 0);
-            }
-            //TODO navmesh AI so it goes around stuff properly and isn't Time.deltaTime dependant
-            //if (targets.Count <= 0)
-            //{
-            //    Destroy(gameObject);
-            //}
-            //if (agent.remainingDistance < 2)
-            //{
-            //    targets.RemoveAt(0);
-            //    agent.SetDestination(targets[0]);
-            //}
         }
         else
         {
@@ -85,7 +90,6 @@ public class enemy1 : MonoBehaviour
     {
         if (other.tag == "is_player")
         {
-            //TODO finish model
             // Raycast to see if player is hidden
             RaycastHit[] hits = Physics.RaycastAll(transform.position, other.transform.position - transform.position, 7.3F);
             int hitIndex = misc.RaycastFilterAndReturnFirstIndex(hits);

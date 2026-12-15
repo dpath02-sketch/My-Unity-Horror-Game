@@ -155,7 +155,7 @@ GameObject:
   - component: {fileID: 50369749265072888}
   - component: {fileID: 4031374558936105665}
   - component: {fileID: 4397140563201184715}
-  m_Layer: 0
+  m_Layer: 4
   m_Name: Water
   m_TagString: Untagged
   m_Icon: {fileID: 0}
