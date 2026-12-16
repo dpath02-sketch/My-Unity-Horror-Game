@@ -99,7 +99,7 @@ public class enemy1 : MonoBehaviour, IConfigs
             }
             else
             {
-                if (agent.remainingDistance < 2)
+                if (agent.remainingDistance < 0.3125)
                 {
                     cycle += 1;
                     agent.ResetPath();
