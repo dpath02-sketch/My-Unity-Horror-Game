@@ -9,8 +9,9 @@ using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
-public class enemy1 : MonoBehaviour
+public class enemy1 : MonoBehaviour, IConfigs
 {
     //private int rotations = 0;
     private Rigidbody KnightGetAsgored;
@@ -20,6 +21,11 @@ public class enemy1 : MonoBehaviour
     private Misc misc = new Misc();
     private NavMeshAgent agent;
     private int rotations = 0;
+    private int cycle = 0;
+    private bool deaf = false;
+    private GameObject hUD;
+    private GameObject instantiatedDeafOMeter;
+    public GameObject DeafOMeter;
     public NavMeshSurface surface;
     public List<Vector3> targets;
     public AudioSource Stomp;
@@ -30,7 +36,9 @@ public class enemy1 : MonoBehaviour
         Stomp.Play();
         agent = GetComponent<NavMeshAgent>();
         surface.BuildNavMesh();
-        agent.SetDestination(targets[0]);
+        ConfigManager.instance.LoadConfigs();
+        hUD = GameObject.Find("HUD");
+        instantiatedDeafOMeter = Instantiate(DeafOMeter, hUD.transform);
     }
 
     // Update is called once per frame
@@ -45,7 +53,7 @@ public class enemy1 : MonoBehaviour
                 {
                     Destroy(gameObject);
                 }
-                transform.Translate(new Vector3(0, 0, Time.deltaTime * 16));
+                transform.Translate(new Vector3(0, 0, Time.deltaTime * 8));
                 if (MathF.Abs(transform.position.x) > 7.2F || MathF.Abs(transform.position.z) > 7.2F)
                 {
                     transform.position = new Vector3(transform.position.x / MathF.Abs(transform.position.x) * 7.2F, transform.position.y, transform.position.z / MathF.Abs(transform.position.z) * 7.2F);
@@ -61,15 +69,7 @@ public class enemy1 : MonoBehaviour
             }
             else
             {
-                if (targets.Count <= 0)
-                {
-                    Destroy(gameObject);
-                }
-                else if (agent.remainingDistance < 2)
-                {
-                    agent.SetDestination(targets[1]);
-                    targets.RemoveAt(0);
-                }
+                CycleAgent();
             }
         }
         else
@@ -78,11 +78,44 @@ public class enemy1 : MonoBehaviour
         }
         //TODO At least it works but charging at bro would be kool
         // Stomp Sound. Credits to the Bass drum sound from scratch
+        Image image = instantiatedDeafOMeter.GetComponentInChildren<Image>();
         StompCooldown -= Time.deltaTime;
         if (StompCooldown <= 0)
         {
             Stomp.Play();
             StompCooldown = 0.5F;
+            instantiatedDeafOMeter.transform.LookAt(Camera.main.WorldToScreenPoint(transform.position), new Vector3(0, 0, -1));
+        }
+        image.color = new Color(image.color.r, image.color.g, image.color.b, StompCooldown * 2);
+    }
+
+    private void CycleAgent()
+    {
+        Debug.Log(cycle);
+        Debug.Log(targets.Count);
+        Debug.Log(agent.hasPath);
+        if (cycle < targets.Count)
+        {
+            if (agent.hasPath == false)
+            {
+                agent.SetDestination(targets[cycle]);
+            }
+            else
+            {
+                if (agent.remainingDistance < 2)
+                {
+                    cycle += 1;
+                    agent.ResetPath();
+                    CycleAgent();
+                    return;
+                }
+            }
+        }
+        else
+        {
+            Destroy(instantiatedDeafOMeter);
+            Destroy(gameObject);
+            return;
         }
     }
     private void OnTriggerEnter(Collider other)
@@ -97,9 +130,16 @@ public class enemy1 : MonoBehaviour
                 RaycastHit hit = hits[hitIndex];
                 if (hit.collider.tag == "is_player")
                 {
-                    KnightGetAsgored.constraints = RigidbodyConstraints.None;
-                    KnightGetAsgored.AddForceAtPosition(new Vector3(MathF.Cos(MathF.PI * transform.rotation.y / 180) * 10, 0, MathF.Sin(MathF.PI * transform.rotation.y / 180) * 10), transform.position);
-                    other.gameObject.GetComponent<player_script>().Death();
+                    if(hit.distance <= 0.75)
+                    {
+                        KnightGetAsgored.constraints = RigidbodyConstraints.None;
+                        KnightGetAsgored.AddForceAtPosition(new Vector3(MathF.Cos(MathF.PI * transform.rotation.y / 180) * 10, 0, MathF.Sin(MathF.PI * transform.rotation.y / 180) * 10), transform.position);
+                        other.gameObject.GetComponent<player_script>().Death();
+                    }
+                    else
+                    {
+                        agent.SetDestination(other.transform.position);
+                    }
                 }
             }
         }
@@ -132,5 +172,15 @@ public class enemy1 : MonoBehaviour
         {
             Destroy(other.gameObject);
         }
+    }
+
+    public void LoadConfigs(Configs configs)
+    {
+        this.deaf = configs.deaf;
+    }
+
+    public void SaveConfigs(ref Configs configs)
+    {
+        
     }
 }

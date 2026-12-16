@@ -164,7 +164,7 @@ public class room_spawner : MonoBehaviour, ISaves
     {
         if(other.gameObject.tag == "is_player")
         {
-            if (other.GetComponent<player_script>().GetSafety().Count > 0)
+            if (other.GetComponent<player_script>().GetSafety().Count > 0) //TODO save after spawning everything
             {
                 SaveManager.instance.SaveSave();
             }
