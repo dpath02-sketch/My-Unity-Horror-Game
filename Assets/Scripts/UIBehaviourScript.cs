@@ -47,6 +47,7 @@ public class UIBehaviourScript : MonoBehaviour, IConfigs
                 ExitButton.interactable = true;
                 roomCounter.color = new Color(0.9F, 0.9F, 0.675F, 1);
                 Cursor.lockState = CursorLockMode.None;
+                Time.timeScale = 0;
             }
             else
             {
@@ -55,6 +56,7 @@ public class UIBehaviourScript : MonoBehaviour, IConfigs
                 ExitButton.interactable = false;
                 roomCounter.color = new Color(0, 0, 0, 0);
                 Cursor.lockState = CursorLockMode.Locked;
+                Time.timeScale = 1;
             }
         }
         fPSCounter.text = "FPS: " + FPSCalculator().ToString();
