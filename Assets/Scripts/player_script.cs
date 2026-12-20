@@ -128,49 +128,52 @@ public class player_script : MonoBehaviour, IConfigs, ISaves //TODO without 1s i
 
     private void ItemHandler()
     {
-        if (InputSystem.actions.FindAction("ItemDrop").WasPressedThisFrame())
+        if (Time.timeScale == 0)
         {
-            DropItem(ref item);
-        }
-        // Do you want to pick it up?
-        if (InputSystem.actions.FindAction("Interact").WasPressedThisFrame())
-        {
-            // Raycast
-            RaycastHit[] hits = Physics.RaycastAll(cam.ScreenPointToRay(Input.mousePosition), 2);
-            // Filter and Sort
-            int hitIndex = misc.RaycastFilterAndReturnFirstIndex(hits);
-            // Did it pass the filter?
-            if (hitIndex != -1)
+            if (InputSystem.actions.FindAction("ItemDrop").WasPressedThisFrame())
             {
-                // We got 'em >:)
-                RaycastHit hit = hits[hitIndex];
-                if (hit.collider.tag == "is_item")
+                DropItem(ref item);
+            }
+            // Do you want to pick it up?
+            if (InputSystem.actions.FindAction("Interact").WasPressedThisFrame())
+            {
+                // Raycast
+                RaycastHit[] hits = Physics.RaycastAll(cam.ScreenPointToRay(Input.mousePosition), 2);
+                // Filter and Sort
+                int hitIndex = misc.RaycastFilterAndReturnFirstIndex(hits);
+                // Did it pass the filter?
+                if (hitIndex != -1)
                 {
-                    if (GetItem() != null)
+                    // We got 'em >:)
+                    RaycastHit hit = hits[hitIndex];
+                    if (hit.collider.tag == "is_item")
                     {
-                        Debug.Log("Droping item"); //TODO remove log? if the console is clogged
-                        DropItem(ref item);
+                        if (GetItem() != null)
+                        {
+                            Debug.Log("Droping item"); //TODO remove log? if the console is clogged
+                            DropItem(ref item);
+                        }
+                        // Set Item to it's script
+                        SetItem(hit.collider.GetComponent<Item>());
+                        // Don't want it bugging physics while it's in us
+                        hit.collider.enabled = false;
+                        // Also no shadow
+                        hit.collider.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                        GetItem().player = this; // Item might need ref to player script
                     }
-                    // Set Item to it's script
-                    SetItem(hit.collider.GetComponent<Item>());
-                    // Don't want it bugging physics while it's in us
-                    hit.collider.enabled = false;
-                    // Also no shadow
-                    hit.collider.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                    GetItem().player = this; // Item might need ref to player script
                 }
             }
-        }
-        if (InputSystem.actions.FindAction("ItemUse").WasPressedThisFrame() && GetItem() != null)
-        {
-            GetItem().Use();
-        }
-        // If you have an item hold it
-        if (GetItem() != null)
-        {
-            GetItem().transform.position = hand.position;
-            GetItem().transform.rotation = hand.rotation;
-            GetItem().transform.localScale = hand.localScale;
+            if (InputSystem.actions.FindAction("ItemUse").WasPressedThisFrame() && GetItem() != null)
+            {
+                GetItem().Use();
+            }
+            // If you have an item hold it
+            if (GetItem() != null)
+            {
+                GetItem().transform.position = hand.position;
+                GetItem().transform.rotation = hand.rotation;
+                GetItem().transform.localScale = hand.localScale;
+            }
         }
     }
 
