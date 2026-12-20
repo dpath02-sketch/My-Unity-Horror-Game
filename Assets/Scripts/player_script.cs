@@ -207,10 +207,14 @@ public class player_script : MonoBehaviour, IConfigs, ISaves //TODO without 1s i
         who.velocity = transform.right * InputSystem.actions.FindAction("Move").ReadValue<Vector2>().y * speed + transform.forward * -1 * InputSystem.actions.FindAction("Move").ReadValue<Vector2>().x * speed;
         who.velocity = new Vector3(who.velocity.x, y, who.velocity.z);
         // Multiply mouse input values by 0.1 since all values are tuned around the old input systems measurements. Can't be bothered to re-tune all the values when I know it's roughly *0.1 and the slider has a pretty wide range
-        who.transform.Rotate(new Vector3(0, 1, 0), InputSystem.actions.FindAction("Look").ReadValue<Vector2>().x * 0.1F * camera_sensitivity / 10);
-        cam_x -= InputSystem.actions.FindAction("Look").ReadValue<Vector2>().y * 0.1F * camera_sensitivity / 10;
-        cam_x = Math.Clamp(cam_x, -90, 90);
-        cam.transform.localEulerAngles = new Vector3(cam_x, 90, 0);
+        // Also gotta check for time stop cause these values aren't scaled by Time.deltaTime
+        if (Time.timeScale != 0)
+        {
+            who.transform.Rotate(new Vector3(0, 1, 0), InputSystem.actions.FindAction("Look").ReadValue<Vector2>().x * 0.1F * camera_sensitivity / 10);
+            cam_x -= InputSystem.actions.FindAction("Look").ReadValue<Vector2>().y * 0.1F * camera_sensitivity / 10;
+            cam_x = Math.Clamp(cam_x, -90, 90);
+            cam.transform.localEulerAngles = new Vector3(cam_x, 90, 0);
+        }
     }
 
     private void RunEngine(ref float speed)
