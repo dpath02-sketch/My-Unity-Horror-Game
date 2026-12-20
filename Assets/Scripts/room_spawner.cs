@@ -61,7 +61,7 @@ public class room_spawner : MonoBehaviour, ISaves
             room = rooms[roomIndex];
             Debug.Log("Safe; " + room_number.ToString());
         }
-        else if (room_number < 12) //TODO Previous + 36 but keeping it low for Terra testing
+        else if (room_number < 39) // Previous + 36
         {
             List<int> weights = new() {9, 2, 2, 2, 1, 2};
             roomIndex = rNG.WeightedChoiceIndex<GameObject>(rooms, weights);
@@ -70,8 +70,8 @@ public class room_spawner : MonoBehaviour, ISaves
         }
         else if (room_number < int.MaxValue)
         {
-            //TODO Original weights, below is exaggerated for Terra, {6, 2, 2, 2, 4, 2}, though with a new unique room it goes to {6 + x / 2, ..., x}
-            List<int> weights = new() {3, 4, 4, 4, 8, 4}; // Yeah I could simplify the weights but I like keeping the raw numbers for the sake of keeping records
+            // With a new unique room it goes to {6 + x / 2, ..., x}
+            List<int> weights = new() {6, 2, 2, 2, 4, 2}; // Yeah I could simplify the weights but I like keeping the raw numbers for the sake of keeping records
             roomIndex = rNG.WeightedChoiceIndex<GameObject>(rooms, weights);
             room = rooms[roomIndex];
             Debug.Log("Heavy; " + room_number.ToString());
@@ -81,7 +81,7 @@ public class room_spawner : MonoBehaviour, ISaves
         {
             
         }
-        else if (room_number < 12) //TODO Same as previous (aka Heavy)
+        else if (room_number < 39) //TODO Same as previous (aka Heavy)
         {
             if (UnityEngine.Random.Range(0, 10) == 0)
             {
@@ -116,7 +116,7 @@ public class room_spawner : MonoBehaviour, ISaves
         }
         else if (room_number < int.MaxValue)
         {
-            if (UnityEngine.Random.Range(0, 5) <= 1) // Again Terra, exaggeration etc. etc. just remember it's 1/5, not... whatever that is
+            if (UnityEngine.Random.Range(0, 5) == 0)
             {
                 enemy1 enemy;
                 if (transform.eulerAngles.y == 180)
