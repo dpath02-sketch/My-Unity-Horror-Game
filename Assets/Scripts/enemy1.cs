@@ -144,13 +144,16 @@ public class enemy1 : MonoBehaviour, IConfigs
                 if (hit.collider.tag == "is_player")
                 {
                     // Charge
-                    wait = 2.47F;
-                    agent.speed = 8;
-                    agent.angularSpeed = 0;
-                    transform.LookAt(other.transform.position);
-                    agent.ResetPath();
-                    charging = true;
-                    if(hit.distance <= 0.625)
+                    if (charging == false)
+                    {
+                        wait = 2.47F;
+                        agent.speed = 8;
+                        agent.angularSpeed = 0;
+                        transform.LookAt(other.transform.position);
+                        agent.ResetPath();
+                        charging = true;
+                    }
+                    if(hit.distance <= 0.625 && charging)
                     {
                         KnightGetAsgored.constraints = RigidbodyConstraints.None;
                         KnightGetAsgored.AddForceAtPosition(new Vector3(MathF.Cos(MathF.PI * transform.rotation.y / 180) * 10, 0, MathF.Sin(MathF.PI * transform.rotation.y / 180) * 10), transform.position);
@@ -181,7 +184,17 @@ public class enemy1 : MonoBehaviour, IConfigs
                 RaycastHit hit = hits[hitIndex];
                 if (hit.collider.tag == "is_player")
                 {
-                    if(hit.distance <= 0.625)
+                    // Charge
+                    if (charging == false)
+                    {
+                        wait = 2.47F;
+                        agent.speed = 8;
+                        agent.angularSpeed = 0;
+                        transform.LookAt(other.transform.position);
+                        agent.ResetPath();
+                        charging = true;
+                    }
+                    if(hit.distance <= 0.625 && charging)
                     {
                         KnightGetAsgored.constraints = RigidbodyConstraints.None;
                         KnightGetAsgored.AddForceAtPosition(new Vector3(MathF.Cos(MathF.PI * transform.rotation.y / 180) * 10, 0, MathF.Sin(MathF.PI * transform.rotation.y / 180) * 10), transform.position);
