@@ -26,6 +26,7 @@ public class enemy1 : MonoBehaviour, IConfigs
     private GameObject hUD;
     private GameObject instantiatedDeafOMeter;
     private bool charging = false;
+    private float chargeTimer = 0;
     public ConeCounter counter;
     public GameObject DeafOMeter;
     public NavMeshSurface surface;
@@ -73,13 +74,15 @@ public class enemy1 : MonoBehaviour, IConfigs
             {
                 if (charging)
                 {
-                    if (counter.hit)
+                    if (chargeTimer >= 2.54)
                     {
                         charging = false;
                         agent.speed = 4;
                         agent.angularSpeed = 50;
+                        agent.ResetPath();
                     }
                     agent.Move(new Vector3(0, 0, agent.speed * Time.deltaTime));
+                    chargeTimer += Time.deltaTime;
                 }
                 else
                 {
@@ -148,6 +151,7 @@ public class enemy1 : MonoBehaviour, IConfigs
                     if (charging == false)
                     {
                         wait = 2.47F;
+                        chargeTimer = 0;
                         agent.speed = 8;
                         agent.angularSpeed = 0;
                         transform.LookAt(other.transform.position);
@@ -189,6 +193,7 @@ public class enemy1 : MonoBehaviour, IConfigs
                     if (charging == false)
                     {
                         wait = 2.47F;
+                        chargeTimer = 0;
                         agent.speed = 8;
                         agent.angularSpeed = 0;
                         transform.LookAt(other.transform.position);

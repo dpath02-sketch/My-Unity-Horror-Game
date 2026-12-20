@@ -28,7 +28,7 @@ public class ConeCounter : MonoBehaviour
         }
     }
 
-    void OnCollisionStay(Collision collision)
+    void OnTriggerStay(UnityEngine.Collider other)
     {
         collisions += 1;
     }
