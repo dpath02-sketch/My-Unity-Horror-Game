@@ -118,7 +118,7 @@ public class player_script : MonoBehaviour, IConfigs, ISaves //TODO without 1s i
     {
         if (safety.Count == 0)
         {
-            Debug.Log("Oh dear..."); //TODO probably should do smthn else like send to last "safe" spot. that's probably post save stuff
+            Debug.Log("Oh dear...");
             if (voidImmunity <= 0)
             {
                 Alive = false;
@@ -128,7 +128,7 @@ public class player_script : MonoBehaviour, IConfigs, ISaves //TODO without 1s i
 
     private void ItemHandler()
     {
-        if (Time.timeScale == 0)
+        if (Time.timeScale != 0)
         {
             if (InputSystem.actions.FindAction("ItemDrop").WasPressedThisFrame())
             {
