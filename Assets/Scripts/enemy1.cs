@@ -93,7 +93,7 @@ public class enemy1 : MonoBehaviour, IConfigs
     {
         if (cycle < targets.Count)
         {
-            if (agent.hasPath == false)
+            if (agent.hasPath == false && agent.pathPending == false)
             {
                 agent.SetDestination(targets[cycle]);
             }
