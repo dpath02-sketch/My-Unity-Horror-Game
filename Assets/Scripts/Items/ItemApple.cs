@@ -10,7 +10,7 @@ public class ItemApple : Item //TODO hate subclasses >:(
         if (player.GetHunger() > 60)
         {
             player.SetHunger(60);
-        } // Potential need for re-iterating OnDestroy code here
+        } //TODO Potential need for re-iterating OnDestroy code here
         Destroy(gameObject);
     }
 }

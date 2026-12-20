@@ -48,5 +48,6 @@ public class Item : MonoBehaviour
         {
             safety[i].GetItems().Remove(this);
         }
+        player.SetItem(null);
     }
 }
