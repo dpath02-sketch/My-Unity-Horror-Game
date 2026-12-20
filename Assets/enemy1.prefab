@@ -120,7 +120,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a3636fea1407a048a48f3d7117c33b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  wait: 2.47
+  wait: 0
   DeafOMeter: {fileID: 3522785836859302501, guid: eb28a1e850a61124285e5279f5126f06, type: 3}
   surface: {fileID: 0}
   targets: []
@@ -231,10 +231,10 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: -1372625422
   m_Radius: 0.25
-  m_Speed: 8
+  m_Speed: 4
   m_Acceleration: 800
   avoidancePriority: 50
-  m_AngularSpeed: 100
+  m_AngularSpeed: 50
   m_StoppingDistance: 0
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 0

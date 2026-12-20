@@ -17,7 +17,7 @@ public class enemy1 : MonoBehaviour, IConfigs
     private Rigidbody KnightGetAsgored;
     private float StompCooldown = 0;
     [SerializeField]
-    private float wait = 2.47F;
+    private float wait = 0;
     private Misc misc = new Misc();
     private NavMeshAgent agent;
     private int rotations = 0;
@@ -25,6 +25,7 @@ public class enemy1 : MonoBehaviour, IConfigs
     private bool deaf = false;
     private GameObject hUD;
     private GameObject instantiatedDeafOMeter;
+    private bool charging = false;
     public GameObject DeafOMeter;
     public NavMeshSurface surface;
     public List<Vector3> targets;
@@ -53,7 +54,7 @@ public class enemy1 : MonoBehaviour, IConfigs
                 {
                     Destroy(gameObject);
                 }
-                transform.Translate(new Vector3(0, 0, Time.deltaTime * 8));
+                transform.Translate(new Vector3(0, 0, Time.deltaTime * 6));
                 if (MathF.Abs(transform.position.x) > 7.2F || MathF.Abs(transform.position.z) > 7.2F)
                 {
                     transform.position = new Vector3(transform.position.x / MathF.Abs(transform.position.x) * 7.2F, transform.position.y, transform.position.z / MathF.Abs(transform.position.z) * 7.2F);
@@ -69,7 +70,22 @@ public class enemy1 : MonoBehaviour, IConfigs
             }
             else
             {
-                CycleAgent();
+                if (charging)
+                {
+                    agent.Move(new Vector3(0, 0, agent.speed * Time.deltaTime));
+                    RaycastHit[] raycastHits = Physics.RaycastAll(transform.position, transform.forward, 0.5F);
+                    int raycastIndex = misc.RaycastFilterAndReturnFirstIndex(raycastHits);
+                    if (raycastIndex != -1 && raycastHits[raycastIndex].collider.tag != "is_player")
+                    {
+                        charging = false;
+                        agent.speed = 4;
+                        agent.angularSpeed = 50;
+                    }
+                }
+                else
+                {
+                    CycleAgent();
+                }
             }
         }
         else
@@ -127,6 +143,13 @@ public class enemy1 : MonoBehaviour, IConfigs
                 RaycastHit hit = hits[hitIndex];
                 if (hit.collider.tag == "is_player")
                 {
+                    // Charge
+                    wait = 2.47F;
+                    agent.speed = 8;
+                    agent.angularSpeed = 0;
+                    transform.LookAt(other.transform.position);
+                    agent.ResetPath();
+                    charging = true;
                     if(hit.distance <= 0.625)
                     {
                         KnightGetAsgored.constraints = RigidbodyConstraints.None;
@@ -135,20 +158,22 @@ public class enemy1 : MonoBehaviour, IConfigs
                     }
                     else
                     {
-                        agent.SetDestination(other.transform.position);
+                        //agent.SetDestination(other.transform.position);
                     }
                 }
             }
         }
         else if (other.tag == "is_light")
         {
-            Destroy(other.gameObject);
+            //Destroy(other.gameObject);
         }
     }
 
     private void OnTriggerStay(Collider other)
     {
-        // Raycast to see if player is hidden
+        if (other.tag == "is_player")
+        {
+            // Raycast to see if player is hidden
             RaycastHit[] hits = Physics.RaycastAll(transform.position, other.transform.position - transform.position, 7.3F);
             int hitIndex = misc.RaycastFilterAndReturnFirstIndex(hits);
             if (hitIndex != -1)
@@ -164,10 +189,11 @@ public class enemy1 : MonoBehaviour, IConfigs
                     }
                     else
                     {
-                        agent.SetDestination(other.transform.position);
+                        //agent.SetDestination(other.transform.position);
                     }
                 }
             }
+        }
     }
 
     public void LoadConfigs(Configs configs)
