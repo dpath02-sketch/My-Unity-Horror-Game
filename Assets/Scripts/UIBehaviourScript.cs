@@ -64,11 +64,11 @@ public class UIBehaviourScript : MonoBehaviour, IConfigs
 
     private int FPSCalculator()
     {
-        deltas.Add(Time.deltaTime);
-        times.Add(Time.time);
+        deltas.Add(Time.unscaledDeltaTime);
+        times.Add(Time.unscaledTime);
         for (int i = 0; i < deltas.Count; i += 1)
         {
-            if (times[i] < Time.time - 1)
+            if (times[i] < Time.unscaledTime - 1)
             {
                 deltas.RemoveAt(i);
                 times.RemoveAt(i);
