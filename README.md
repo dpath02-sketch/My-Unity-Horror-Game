@@ -29,10 +29,11 @@ To play the game just download the zip file, extract it, and run "My Project.exe
 	<li><s>Enemy raycast blocked by centre room trigger; Hiding spots are planned but I'd like it to be controled</s><br>Added what I'm starting to think won't be the last custom function to get around a lack of a built-in alternative</li>
 	<li><s><s>Items</s> Apples despawn after walking through door; Looking into it</s><br>Stopped rooms removing reference on destroy</li>
 	<li>Items can be dropped through walls; I know why but don't how to fix it</li>
-	<li>Enemy Navmesh agent doesn't register as on the navmesh; Currently dissabled</li>
+	<li><s>Enemy Navmesh agent doesn't register as on the navmesh; Currently dissabled</s><br>Turns out "not close enough to the navmesh" means not within the cm. left the default baseOffset values</li>
 	<li><s>Several bugs that will never see the light of itch.io and will only be kept record in the Hackclub Terra devlogs</s></li>
 	<li>Not exactly a bug but loading the game still has it's flaws such as spawning in an enemy the moment you spawn in and items not being held by the player on spawn? First one can probably be fixed by saving AFTER the next room properly spawns in, not before. Will have to deal with save scum to avoid the enemy though</li>
-	<li>Volume bars don't seem to have as much of an effect as they should (can't mute)</i>
+	<li>Volume bars don't seem to have as much of an effect as they should (can't mute)</li>
+	<li>Enemy doesn't charge the way it seems to face</li>
 </ul>
 <h2>Credits</h2>
 <ul>
