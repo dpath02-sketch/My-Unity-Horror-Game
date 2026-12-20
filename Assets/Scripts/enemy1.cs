@@ -99,7 +99,9 @@ public class enemy1 : MonoBehaviour, IConfigs
         {
             Stomp.Play();
             StompCooldown = 0.5F;
-            instantiatedDeafOMeter.transform.LookAt(Camera.main.WorldToScreenPoint(transform.position), new Vector3(0, 0, -1));
+            Vector3 relPos = Camera.main.transform.InverseTransformPoint(transform.position);
+            relPos = new Vector3(relPos.x, relPos.z, 0).normalized + new Vector3(0.5F * Camera.main.pixelWidth, 0.5F * Camera.main.pixelHeight, 0);
+            instantiatedDeafOMeter.transform.LookAt(relPos, new Vector3(0, 0, -1));
         }
         image.color = new Color(image.color.r, image.color.g, image.color.b, StompCooldown * 2);
     }
