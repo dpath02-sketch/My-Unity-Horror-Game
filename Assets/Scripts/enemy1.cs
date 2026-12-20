@@ -73,7 +73,7 @@ public class enemy1 : MonoBehaviour, IConfigs
                 if (charging)
                 {
                     agent.Move(new Vector3(0, 0, agent.speed * Time.deltaTime));
-                    RaycastHit[] raycastHits = Physics.RaycastAll(transform.position, transform.forward, 0.5F);
+                    RaycastHit[] raycastHits = Physics.RaycastAll(transform.position, transform.forward, 2);
                     int raycastIndex = misc.RaycastFilterAndReturnFirstIndex(raycastHits);
                     if (raycastIndex != -1 && raycastHits[raycastIndex].collider.tag != "is_player")
                     {
