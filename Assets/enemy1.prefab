@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5851833759730131199}
   - component: {fileID: 8277767391544834847}
-  - component: {fileID: 1860249664387842941}
+  - component: {fileID: 7117506249483015861}
   m_Layer: 3
   m_Name: GameObject
   m_TagString: Untagged
@@ -47,8 +47,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   collisions: 0
   hit: 0
---- !u!65 &1860249664387842941
-BoxCollider:
+--- !u!135 &7117506249483015861
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -66,7 +66,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2, y: 0.5, z: 2}
+  m_Radius: 7.2
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &9087024287453743824
 GameObject:

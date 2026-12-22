@@ -27,13 +27,13 @@ public class enemy1 : MonoBehaviour, IConfigs
     private GameObject instantiatedDeafOMeter;
     private bool charging = false;
     private float chargeTimer = 0;
-    public ConeCounter counter;
+    public SphereCollider sphereCollider;
     public GameObject DeafOMeter;
     public NavMeshSurface surface;
     public List<Vector3> targets;
     public AudioSource Stomp;
     // Start is called before the first frame update
-    void Start() //TODO deaf mode cause no hear = bad. rare but also I'm playing on mute so it'd help me :sob:
+    void Start()
     {
         KnightGetAsgored = GameObject.Find("player").GetComponent<Rigidbody>();
         Stomp.Play();
@@ -41,7 +41,10 @@ public class enemy1 : MonoBehaviour, IConfigs
         surface.BuildNavMesh();
         ConfigManager.instance.LoadConfigs();
         hUD = GameObject.Find("HUD");
-        instantiatedDeafOMeter = Instantiate(DeafOMeter, hUD.transform);
+        if (deaf)
+        {
+            instantiatedDeafOMeter = Instantiate(DeafOMeter, hUD.transform);
+        }
     }
 
     // Update is called once per frame
@@ -92,21 +95,24 @@ public class enemy1 : MonoBehaviour, IConfigs
         }
         else
         {
-            wait -= Time.deltaTime; //TODO not sure if or when this is gonna be a problem but Debug.Break doesn't seem to pause deltaTime
+            wait -= Time.deltaTime;
         }
-        //TODO At least it works but charging at bro would be kool
+        //TODO Charging is jank
         // Stomp Sound. Credits to the Bass drum sound from scratch
-        Image image = instantiatedDeafOMeter.GetComponentInChildren<Image>();
-        StompCooldown -= Time.deltaTime;
-        if (StompCooldown <= 0)
+        if (deaf)
         {
-            Stomp.Play();
-            StompCooldown = 0.5F;
-            Vector3 relPos = Camera.main.transform.InverseTransformPoint(transform.position);
-            relPos = new Vector3(relPos.x, relPos.z, 0).normalized + new Vector3(0.5F * Camera.main.pixelWidth, 0.5F * Camera.main.pixelHeight, 0);
-            instantiatedDeafOMeter.transform.LookAt(relPos, new Vector3(0, 0, -1));
+            Image image = instantiatedDeafOMeter.GetComponentInChildren<Image>();
+            StompCooldown -= Time.deltaTime;
+            if (StompCooldown <= 0)
+            {
+                Stomp.Play();
+                StompCooldown = 0.5F;
+                Vector3 relPos = Camera.main.transform.InverseTransformPoint(transform.position);
+                relPos = new Vector3(relPos.x, relPos.z, 0).normalized + new Vector3(0.5F * Camera.main.pixelWidth, 0.5F * Camera.main.pixelHeight, 0);
+                instantiatedDeafOMeter.transform.LookAt(relPos, new Vector3(0, 0, -1));
+            }
+            image.color = new Color(image.color.r, image.color.g, image.color.b, StompCooldown * 2);
         }
-        image.color = new Color(image.color.r, image.color.g, image.color.b, StompCooldown * 2);
     }
 
     private void CycleAgent()
@@ -174,6 +180,11 @@ public class enemy1 : MonoBehaviour, IConfigs
         else if (other.tag == "is_light")
         {
             //Destroy(other.gameObject);
+            Light light = other.GetComponent<Light>();
+            if(light != null)
+            {
+                light.intensity = light.intensity / 2;
+            }
         }
     }
 
@@ -215,6 +226,18 @@ public class enemy1 : MonoBehaviour, IConfigs
         }
     }
 
+    void OnTriggerExit(Collider other)
+    {
+        if (other.tag == "is_light")
+        {
+            Light light = other.GetComponent<Light>();
+            if (light != null)
+            {
+                light.intensity = light.intensity * 2;
+            }
+        }
+    }
+
     public void LoadConfigs(Configs configs)
     {
         this.deaf = configs.deaf;
@@ -222,6 +245,6 @@ public class enemy1 : MonoBehaviour, IConfigs
 
     public void SaveConfigs(ref Configs configs)
     {
-        
+        configs.deaf = this.deaf;
     }
 }
