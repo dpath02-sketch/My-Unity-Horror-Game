@@ -9,8 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5851833759730131199}
-  - component: {fileID: 8277767391544834847}
   - component: {fileID: 7117506249483015861}
+  - component: {fileID: 4132173103456011060}
   m_Layer: 3
   m_Name: GameObject
   m_TagString: Untagged
@@ -33,20 +33,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3716072585827945231}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8277767391544834847
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5794833343123771038}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e0cb0a39431b2aa44819cfb870bc42fb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  collisions: 0
-  hit: 0
 --- !u!135 &7117506249483015861
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -68,6 +54,18 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 7.2
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4132173103456011060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5794833343123771038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a1d477b350dc4645a9bffe527461cf7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &9087024287453743824
 GameObject:
   m_ObjectHideFlags: 0
@@ -169,7 +167,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   wait: 0
-  counter: {fileID: 8277767391544834847}
+  sphereCollider: {fileID: 0}
   DeafOMeter: {fileID: 3522785836859302501, guid: eb28a1e850a61124285e5279f5126f06, type: 3}
   surface: {fileID: 0}
   targets: []

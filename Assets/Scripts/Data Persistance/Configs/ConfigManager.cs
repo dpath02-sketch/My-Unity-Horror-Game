@@ -78,4 +78,9 @@ public class ConfigManager : MonoBehaviour
         IEnumerable<IConfigs> configUsers = FindObjectsOfType<MonoBehaviour>().OfType<IConfigs>();
         return new List<IConfigs>(configUsers);
     }
+
+    public Configs GetConfigs()
+    {
+        return configs;
+    }
 }

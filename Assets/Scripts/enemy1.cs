@@ -27,11 +27,17 @@ public class enemy1 : MonoBehaviour, IConfigs
     private GameObject instantiatedDeafOMeter;
     private bool charging = false;
     private float chargeTimer = 0;
-    public SphereCollider sphereCollider;
     public GameObject DeafOMeter;
     public NavMeshSurface surface;
     public List<Vector3> targets;
     public AudioSource Stomp;
+    
+    // Awake is called before Start
+    void Awake()
+    {
+        deaf = ConfigManager.instance.GetConfigs().deaf;
+    }
+
     // Start is called before the first frame update
     void Start()
     {
@@ -39,7 +45,6 @@ public class enemy1 : MonoBehaviour, IConfigs
         Stomp.Play();
         agent = GetComponent<NavMeshAgent>();
         surface.BuildNavMesh();
-        ConfigManager.instance.LoadConfigs();
         hUD = GameObject.Find("HUD");
         if (deaf)
         {
@@ -84,7 +89,7 @@ public class enemy1 : MonoBehaviour, IConfigs
                         agent.angularSpeed = 50;
                         agent.ResetPath();
                     }
-                    agent.Move(new Vector3(0, 0, agent.speed * Time.deltaTime));
+                    agent.Move(transform.forward * 8 * Time.deltaTime);
                     chargeTimer += Time.deltaTime;
                 }
                 else
@@ -158,10 +163,10 @@ public class enemy1 : MonoBehaviour, IConfigs
                     {
                         wait = 2.47F;
                         chargeTimer = 0;
-                        agent.speed = 8;
-                        agent.angularSpeed = 0;
-                        transform.LookAt(other.transform.position);
+                        agent.speed = 0;
+                        agent.angularSpeed = 999999;
                         agent.ResetPath();
+                        agent.SetDestination(other.transform.position);
                         charging = true;
                     }
                     if(hit.distance <= 0.625 && charging)
@@ -175,15 +180,6 @@ public class enemy1 : MonoBehaviour, IConfigs
                         //agent.SetDestination(other.transform.position);
                     }
                 }
-            }
-        }
-        else if (other.tag == "is_light")
-        {
-            //Destroy(other.gameObject);
-            Light light = other.GetComponent<Light>();
-            if(light != null)
-            {
-                light.intensity = light.intensity / 2;
             }
         }
     }
@@ -205,10 +201,10 @@ public class enemy1 : MonoBehaviour, IConfigs
                     {
                         wait = 2.47F;
                         chargeTimer = 0;
-                        agent.speed = 8;
-                        agent.angularSpeed = 0;
-                        transform.LookAt(other.transform.position);
+                        agent.speed = 0;
+                        agent.angularSpeed = 999999;
                         agent.ResetPath();
+                        agent.SetDestination(other.transform.position);
                         charging = true;
                     }
                     if(hit.distance <= 0.625 && charging)
@@ -222,18 +218,6 @@ public class enemy1 : MonoBehaviour, IConfigs
                         //agent.SetDestination(other.transform.position);
                     }
                 }
-            }
-        }
-    }
-
-    void OnTriggerExit(Collider other)
-    {
-        if (other.tag == "is_light")
-        {
-            Light light = other.GetComponent<Light>();
-            if (light != null)
-            {
-                light.intensity = light.intensity * 2;
             }
         }
     }
