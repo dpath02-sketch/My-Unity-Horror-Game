@@ -16,9 +16,9 @@ To play the game just download the zip file, extract it, and run "My Project.exe
 <ul>
 	<li>Movement</li>
     <li>Room generation</li>
-    <li>Enemy sphere!</li>
+    <li>Enemy <s>sphere</s> mesh!</li>
 	<li>Menu</li>
-	<li>Item framework</li>
+	<li>Items</li>
 </ul>
 <img width="480" alt="main image" src="https://github.com/user-attachments/assets/13e6880b-6db9-4f0e-a54a-f7dc335aaccd" /><br>
 <h2>Bugs</h2>
