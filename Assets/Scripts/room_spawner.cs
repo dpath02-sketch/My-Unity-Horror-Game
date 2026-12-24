@@ -81,7 +81,7 @@ public class room_spawner : MonoBehaviour, ISaves
         {
             
         }
-        else if (room_number < 39) //TODO Same as previous (aka Heavy)
+        else if (room_number < 39) // Same as previous (aka Heavy)
         {
             if (UnityEngine.Random.Range(0, 0) == 0)
             {
