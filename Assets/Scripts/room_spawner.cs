@@ -63,15 +63,14 @@ public class room_spawner : MonoBehaviour, ISaves
         }
         else if (room_number < 39) // Previous + 36
         {
-            List<int> weights = new() {9, 2, 2, 2, 1, 2};
+            List<int> weights = new() {9, 2, 2, 2, 1, 2, 0};
             roomIndex = rNG.WeightedChoiceIndex<GameObject>(rooms, weights);
             room = rooms[roomIndex];
             Debug.Log("Light; " + room_number.ToString());
         }
         else if (room_number < int.MaxValue)
         {
-            // With a new unique room it goes to {6 + x / 2, ..., x}
-            List<int> weights = new() {6, 2, 2, 2, 4, 2}; // Yeah I could simplify the weights but I like keeping the raw numbers for the sake of keeping records
+            List<int> weights = new() {7, 2, 2, 2, 4, 2, 2}; // Yeah I could simplify the weights but I like keeping the raw numbers for the sake of keeping records
             roomIndex = rNG.WeightedChoiceIndex<GameObject>(rooms, weights);
             room = rooms[roomIndex];
             Debug.Log("Heavy; " + room_number.ToString());

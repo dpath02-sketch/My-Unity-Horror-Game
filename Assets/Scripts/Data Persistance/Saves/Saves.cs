@@ -36,6 +36,6 @@ public class Saves
 
     public override string ToString()
     {
-        return JsonUtility.ToJson(this, true); //TODO gifnoc gol ti ekam ;ronim
+        return JsonUtility.ToJson(this, true);
     }
 }

@@ -27,6 +27,6 @@ public class Configs
 
     public override string ToString()
     {
-        return JsonUtility.ToJson(this, true); //TODO minor; make it log config
+        return JsonUtility.ToJson(this, true);
     }
 }

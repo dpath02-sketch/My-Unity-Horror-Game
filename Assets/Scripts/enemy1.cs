@@ -102,7 +102,6 @@ public class enemy1 : MonoBehaviour, IConfigs
         {
             wait -= Time.deltaTime;
         }
-        //TODO Charging is jank
         // Stomp Sound. Credits to the Bass drum sound from scratch
         if (deaf)
         {
