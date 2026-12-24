@@ -111,7 +111,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9087024287453743824}
-  m_Mesh: {fileID: -5495902117074765545, guid: 247d092445c83d74e96b3431f4d4675f, type: 3}
+  m_Mesh: {fileID: 1559828817429456632, guid: 247d092445c83d74e96b3431f4d4675f, type: 3}
 --- !u!23 &173877474187268117
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -132,7 +132,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -876546973899608171, guid: 247d092445c83d74e96b3431f4d4675f, type: 3}
+  - {fileID: 4807280049007107514, guid: 247d092445c83d74e96b3431f4d4675f, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -167,7 +167,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   wait: 0
-  sphereCollider: {fileID: 0}
   DeafOMeter: {fileID: 3522785836859302501, guid: eb28a1e850a61124285e5279f5126f06, type: 3}
   surface: {fileID: 0}
   targets: []

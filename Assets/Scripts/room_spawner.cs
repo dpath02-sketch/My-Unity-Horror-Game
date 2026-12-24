@@ -83,7 +83,7 @@ public class room_spawner : MonoBehaviour, ISaves
         }
         else if (room_number < 39) // Same as previous (aka Heavy)
         {
-            if (UnityEngine.Random.Range(0, 0) == 0)
+            if (UnityEngine.Random.Range(0, 10) == 0)
             {
                 enemy1 enemy;
                 if (transform.eulerAngles.y == 180)
