@@ -1810,6 +1810,7 @@ MonoBehaviour:
   - {fileID: 5982367809594639903, guid: 49e9c79159df2804b89d6aa68af5f688, type: 3}
   - {fileID: 2402660689940969429, guid: 9960250b0800eed47931291c089d55d5, type: 3}
   - {fileID: 8222734745945818214, guid: dfcfdc4ad5088a549bd4c79ca5b980e5, type: 3}
+  - {fileID: 8222734745945818214, guid: 37cdc9454c0fccc4c8c2c2ed2d1d7efe, type: 3}
   enemies:
   - {fileID: 9087024287453743824, guid: 685f3a5af53fa7a4a85a05908ff55f2f, type: 3}
   room_number: 0

@@ -60,6 +60,7 @@ public class player_script : MonoBehaviour, IConfigs, ISaves //TODO without 1s i
             if (running)
             {
                 energy -= Time.deltaTime * runCost;
+                hunger -= Time.deltaTime * (runSpeed / walkSpeed - 1); // Make hunger go down when you run on top of the normal 1
             }
             else if (InputSystem.actions.FindAction("Move").IsPressed())
             {

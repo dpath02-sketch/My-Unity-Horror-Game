@@ -8,6 +8,7 @@ public class Item : MonoBehaviour
     public float immunity = 1;
     public player_script player;
     public int itemIndex = -1;
+    public float lifeTime = 60;
     // Start is called before the first frame update
     void Start()
     {
@@ -22,11 +23,17 @@ public class Item : MonoBehaviour
     void Update()
     {
         immunity -= Time.deltaTime; // Give items immunity so triggers have time to register
+        lifeTime -= Time.deltaTime; // Make items despawn after a while. Realised that it's a bit too easy to stockpile
     }
 
     void LateUpdate()
     {
         if (immunity <= 0 && safety.Count == 0)
+        {
+            Debug.Log("Voided");
+            Destroy(gameObject);
+        }
+        else if (lifeTime <= 0)
         {
             Debug.Log("Despawned");
             Destroy(gameObject);

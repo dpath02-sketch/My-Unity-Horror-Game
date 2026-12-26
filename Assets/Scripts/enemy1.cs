@@ -166,6 +166,7 @@ public class enemy1 : MonoBehaviour, IConfigs
                         agent.angularSpeed = 999999;
                         agent.ResetPath();
                         agent.SetDestination(other.transform.position);
+                        transform.LookAt(other.transform.position);
                         charging = true;
                     }
                     if(hit.distance <= 0.625 && charging)
@@ -204,6 +205,7 @@ public class enemy1 : MonoBehaviour, IConfigs
                         agent.angularSpeed = 999999;
                         agent.ResetPath();
                         agent.SetDestination(other.transform.position);
+                        transform.LookAt(other.transform.position);
                         charging = true;
                     }
                     if(hit.distance <= 0.625 && charging)

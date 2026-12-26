@@ -48,3 +48,4 @@ MonoBehaviour:
   immunity: 0
   player: {fileID: 0}
   itemIndex: 1
+  lifeTime: 0
