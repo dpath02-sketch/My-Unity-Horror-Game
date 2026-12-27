@@ -66,7 +66,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b799c3af6b5196d4c833b236ea887147, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  room: {fileID: 2402660689940969429}
   roomPrefab: 1
   fromSave: 0
 --- !u!1 &2402660689940969429
@@ -441,6 +440,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ItemSpawner
       objectReference: {fileID: 0}
+    - target: {fileID: 4769123001912168497, guid: 6cc920c5024fb3047a1693d650dc4625, type: 3}
+      propertyPath: room
+      value: 
+      objectReference: {fileID: 1509585705608730532}
     - target: {fileID: 4769123001912168497, guid: 6cc920c5024fb3047a1693d650dc4625, type: 3}
       propertyPath: items.Array.data[0]
       value: 

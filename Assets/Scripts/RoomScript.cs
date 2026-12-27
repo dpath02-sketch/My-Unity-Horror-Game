@@ -6,31 +6,12 @@ using UnityEngine;
 
 public class RoomScript : MonoBehaviour
 {
-    public GameObject room;
+    // public GameObject room;
     // public string roomType;
     public int roomPrefab;
     public bool fromSave = false;
     private List<Item> itemRefs = new List<Item>();
     private player_script playerRef = null;
-    // Awake is called before Start, so I can make sure the object get's destroyed before it spawns items
-    void Awake()
-    {
-        if (fromSave)
-        {
-            List<ItemSpawner> spawners = room.GetComponentsInChildren<ItemSpawner>().ToList();
-            for (int i = 0; i < spawners.Count; i += 1)
-            {
-                Destroy(spawners[i].gameObject);
-            }
-        }
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     void OnTriggerEnter(Collider other)
     {
         if (other.tag == "is_item")
