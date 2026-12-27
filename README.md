@@ -38,5 +38,5 @@ To play the game just download the zip file, extract it, and run "My Project.exe
 </ul>
 <h2>Credits</h2>
 <ul>
-	<li></li>
+	<li>Campfire Painting: Jerome, Reshan, Yumeth and Dineth (Campfire Brisbane)</li>
 </ul>
