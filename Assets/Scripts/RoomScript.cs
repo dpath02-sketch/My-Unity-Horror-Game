@@ -6,7 +6,6 @@ using UnityEngine;
 
 public class RoomScript : MonoBehaviour
 {
-    //TODO could be useful
     public GameObject room;
     // public string roomType;
     public int roomPrefab;
@@ -81,6 +80,14 @@ public class RoomScript : MonoBehaviour
         if (playerRef != null)
         {
             playerRef.GetSafety().Remove(this);
+        }
+    }
+
+    public void RotateItems()
+    {
+        for (int i = 0; i < itemRefs.Count; i += 1)
+        {
+            itemRefs[i].transform.RotateAround(transform.position, new Vector3(0, 1, 0), 90);
         }
     }
 

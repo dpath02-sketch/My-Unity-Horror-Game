@@ -12,6 +12,7 @@ public class room_spawner : MonoBehaviour, ISaves
     public int room_number = 0;
     public NavMeshSurface surface;
     public UIBehaviourScript uIBehaviourScript;
+    public RoomScript roomScript;
     private RNG rNG = new RNG();
     // Start is called before the first frame update
     void Start()
@@ -163,12 +164,15 @@ public class room_spawner : MonoBehaviour, ISaves
     {
         if(other.gameObject.tag == "is_player")
         {
-            if (other.GetComponent<player_script>().GetSafety().Count > 0) //TODO save after spawning everything
+            // Save
+            if (other.GetComponent<player_script>().GetSafety().Count > 0) //TODO save AFTER spawning everything
             {
                 SaveManager.instance.SaveSave();
             }
+            // Spawning everything
             spawn_room();
             uIBehaviourScript.SetRoom(room_number);
+            roomScript.RotateItems();
         }
     }
 
