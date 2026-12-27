@@ -64,7 +64,7 @@ public class room_spawner : MonoBehaviour, ISaves
         }
         else if (room_number < 39) // Previous + 36
         {
-            List<int> weights = new() {9, 2, 2, 2, 1, 2, 0};
+            List<int> weights = new() {9, 2, 2, 2, 501, 2, 0};
             roomIndex = rNG.WeightedChoiceIndex<GameObject>(rooms, weights);
             room = rooms[roomIndex];
             Debug.Log("Light; " + room_number.ToString());

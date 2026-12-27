@@ -14,7 +14,7 @@ public class Item : MonoBehaviour
     {
         if (itemIndex == -1)
         {
-            Debug.LogWarning("You forgot,\nI'm pretty pre-emtive");
+            Debug.LogError("You forgot,\nI'm pretty pre-emtive");
             Debug.Break();
         }
     }
