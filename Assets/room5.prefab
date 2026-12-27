@@ -5101,7 +5101,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   room: {fileID: 2402660689940969429}
-  roomPrefab: 0
+  roomPrefab: 4
   fromSave: 0
 --- !u!1 &6152800226055185581
 GameObject:

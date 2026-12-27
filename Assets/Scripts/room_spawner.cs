@@ -197,13 +197,16 @@ public class room_spawner : MonoBehaviour, ISaves
         saves.room = this.room_number;
         List<int> indexes = new List<int>();
         List<Quaternion> rotations = new List<Quaternion>();
-        for (int i = 0; i < 3; i += 1)
+        GameObject[] rooms = GameObject.FindGameObjectsWithTag("is_room");
+        Debug.Log(rooms.Count());
+        for (int i = 0; i < rooms.Count(); i += 1)
         {
             int index;
             Quaternion rotation;
-            SerialiseRoom(GameObject.FindGameObjectsWithTag("is_room")[i], out index, out rotation);
+            SerialiseRoom(rooms[i], out index, out rotation);
             indexes.Add(index);
             rotations.Add(rotation);
+            Debug.Log("Saving Rooms...\nindex: " + index.ToString() + ";\nrotation: " + rotation.ToString() + ";\nrooms[i].name: " + rooms[i].name.ToString());
         }
         saves.roomIndexes = indexes;
         saves.roomRotations = rotations;

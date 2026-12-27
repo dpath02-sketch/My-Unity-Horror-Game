@@ -174,5 +174,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   room: {fileID: 5982367809594639903}
-  roomPrefab: 0
+  roomPrefab: 3
   fromSave: 0
